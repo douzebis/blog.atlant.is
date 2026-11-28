@@ -23,13 +23,13 @@ the paper the commit of the repository that the Lean names refer to.
 | Field | Value |
 |---|---|
 | Type of document | Preprint, working paper (Pré-publication, document de travail) |
-| Title | Substitutions and resets in Levine's hat game: a structure theorem and new lower bounds for two, three and four players |
-| Author | Frédéric Ruget (affiliation: to be decided by the author) |
+| Title | Substitutions and resets in Levine's hat game: a structure theorem and new lower bounds |
+| Author | Frédéric Ruget; IdHAL `douzebis`; ORCID `0009-0007-1956-602X`; email `fred@atlant.is`; independent researcher, no research structure |
 | Language | English |
 | Domain | Mathematics [math] / Combinatorics [math.CO]; second: Probability [math.PR]; third: Computer Science / Logic in Computer Science [cs.LO] |
 | Keywords | hat puzzles; Levine's hat problem; cooperative games; lower bounds; formal proof; Lean |
 | MSC 2020 | 91A12; 05A05; 60C05; 68V20 |
-| License | CC BY 4.0 (to be confirmed by the author) |
+| License | CC BY 4.0 (decided 2026-11-28) |
 | Related resource | <https://github.com/douzebis/blog.atlant.is> (Lean sources, programs, tables) |
 
 ## Abstract (plain text)
@@ -45,14 +45,15 @@ strategies with floor(7 4^h / 20) winning pairs on h hats, a second way
 to add two hats with the best possible gain, and a reduction of the
 conjecture V_2 = 7/20 to finite stacks. With the same tools we improve
 the best known lower bounds: for three players, V_3 >= 73225/261950 =
-0.279538...; for four players, V_4 >= 15191/64120 = 0.236915...; and for
-two players with hats black with probability p different from 1/2, a
-bound that beats the published ones for most p. The statements, and the
-counts of the tables for three and four players, are checked in the Lean
-proof assistant.
+0.279538...; for four players, V_4 >= 15191/64120 = 0.236915...; for
+five players, V_5 >= 1981/9602 = 0.206311...; and for two players with
+hats black with probability p different from 1/2, a bound that beats the
+published ones for most p. The statements, and the counts of the tables
+behind these three bounds, are checked in the Lean proof assistant.
+Tables counted by programs give slightly more for three, six and seven
+players.
 
-## Not yet in the paper (state of 2026-11-28)
+## Not in the paper (state of 2026-11-28)
 
-New bounds for five, six and seven players and the tables with "up"
-(`three-players.md`, `tracks.md`). A deposit made now would be followed
-by a second version.
+The tables with "up" (`tracks.md`, track 13): results of programs, no
+theorem yet; at most a remark in the first version.
