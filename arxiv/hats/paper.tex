@@ -10,6 +10,10 @@
 \usepackage{booktabs}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={New bounds in Levine's hat game, and a substitution theorem},
+  pdfauthor={Fr\'ed\'eric Ruget},
+  pdfkeywords={hat puzzles, Levine's hat problem, cooperative games, lower bounds, upper bounds, formal proof, Lean}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -71,7 +75,7 @@ which numbers rest on programs.
 (secondary).
 
 \noindent\textbf{Keywords:} hat puzzles, Levine's hat problem,
-cooperative games, lower bounds, formal proof, Lean.
+cooperative games, lower bounds, upper bounds, formal proof, Lean.
 
 \section{Introduction}
 
@@ -144,7 +148,7 @@ a structure theorem with its consequences for two players.
 
 \begin{itemize}
 \item \textbf{An upper bound for three players}
-  (Section~\ref{sec:upper3}). By the method of hints of \cite{BFG} with
+  (Theorem~\ref{thm:upper3}). By the method of hints of \cite{BFG} with
   a new hint, and a search over all the plans of the third player,
   \[ V_3 \;\le\; \frac{27}{80} = 0.3375 , \]
   against $89/256 = 0.347656\ldots$ in \cite{BFG}. This rests on a
@@ -215,7 +219,7 @@ Lean~4 proof assistant with Mathlib; the names of the Lean theorems are
 given after each statement, and the main ones are collected in
 Section~\ref{sec:lean}. The quantities $V_n$ and $V_2(p)$ are not
 defined in Lean: for a lower bound, Lean proves that the win rates of an
-explicit sequence of strategies on finite stacks tend to the bound. This includes the three bounds displayed above:
+explicit sequence of strategies on finite stacks tend to the bound. This includes the three lower bounds displayed above:
 the tables are part of the Lean sources, and the kernel of Lean counts
 their winning positions one by one, so that no program has to be
 trusted. Where a statement rests on a program instead, the text says so.
