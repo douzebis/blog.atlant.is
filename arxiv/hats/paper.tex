@@ -28,10 +28,12 @@
 \newcommand{\repo}{\url{https://github.com/douzebis/blog.atlant.is}}
 
 \title{Substitutions and resets in Levine's hat game:\\
-a structure theorem and new lower bounds\\
-for two, three and four players}
-\author{Fr\'ed\'eric Ruget}
-\date{November 2026 (draft)}
+a structure theorem and new lower bounds}
+\author{Fr\'ed\'eric Ruget\thanks{Independent researcher, France.
+\texttt{fred@atlant.is}. ORCID \texttt{0009-0007-1956-602X}. This work
+is licensed under the Creative Commons Attribution 4.0 International
+license (CC BY 4.0).}}
+\date{28 November 2026}
 
 \begin{document}
 \maketitle
@@ -48,10 +50,13 @@ with $\lfloor 7\cdot 4^h/20\rfloor$ winning pairs on $h$ hats, a second way to a
 gain, and a reduction of the conjecture $V_2 = 7/20$ to finite stacks.
 With the same tools we improve the best known lower bounds: for three
 players, $V_3 \ge 73225/261950 \approx 0.279538$; for four players,
-$V_4 \ge 15191/64120 \approx 0.236915$; and for two players with hats
+$V_4 \ge 15191/64120 \approx 0.236915$; for five players,
+$V_5 \ge 1981/9602 \approx 0.206311$; and for two players with hats
 black with probability $p \ne 1/2$, a bound that beats the published
-ones for most $p$. The statements, and the counts of the tables for three
-and four players, are checked in the Lean proof assistant.
+ones for most $p$. The statements, and the counts of the tables behind
+these three bounds, are checked in the Lean proof assistant. Tables
+counted by programs give slightly more for three, six and seven
+players.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 91A12 (primary); 05A05, 60C05, 68V20
@@ -86,7 +91,9 @@ note that has not been reviewed, to $17/48$ \cite{Ya26}; an analytic
 bound without computer is in \cite{HT25}. For more players, $V_n$
 decreases strictly with $n$ \cite{FKK21,AFKK}, and \cite{BFG} gives
 $V_3 \ge 9119/32670$ and $V_4 \ge 14844/64120$, from tables found by a
-search, due to Reyes and Carter.
+search, due to Reyes and Carter, and bounds for $5$ to $12$ players from
+an explicit rule, among which $V_5 \ge 0.202911$, $V_6 \ge 0.187159$ and
+$V_7 \ge 0.175306$.
 
 \subsection{Earlier constructions}
 
@@ -161,12 +168,14 @@ formula that holds all of these.
   (Theorem~\ref{thm:reset}), from which the limit formula of \cite{BFG}
   follows. A search that starts from a table made by a reset, instead of
   a random table, then gives
-  \[
+  \begin{gather*}
     V_3 \;\ge\; \frac{73225}{261950} = 0.279538\ldots ,
     \qquad
-    V_4 \;\ge\; \frac{15191}{64120} = 0.236915\ldots
-  \]
-  against $0.279124\ldots$ and $0.231503\ldots$ in \cite{BFG}.
+    V_4 \;\ge\; \frac{15191}{64120} = 0.236915\ldots , \\
+    V_5 \;\ge\; \frac{1981}{9602} = 0.206311\ldots
+  \end{gather*}
+  against $0.279124\ldots$, $0.231503\ldots$ and $0.202911\ldots$ in
+  \cite{BFG}.
 \end{itemize}
 
 Section~\ref{sec:upper} relates the upper bounds on $V_2$ obtained from
@@ -180,7 +189,7 @@ Every numbered theorem, proposition and corollary of
 Sections~\ref{sec:game} to~\ref{sec:players} is stated and proved in the
 Lean~4 proof assistant with Mathlib; the names of the Lean theorems are
 given after each statement and collected in
-Section~\ref{sec:lean}. This includes the two bounds displayed above:
+Section~\ref{sec:lean}. This includes the three bounds displayed above:
 the tables are part of the Lean sources, and the kernel of Lean counts
 their winning positions one by one, so that no program has to be
 trusted. Where a statement rests on a program instead, the text says so.
@@ -589,18 +598,21 @@ hats with $73050$ wins, and a table on six hats improves the bound of
 symmetric tables that starts from the first of these, and changes one
 entry at a time, passes that number in a few minutes, whereas the same
 search from a random table stopped at $71819$ in our runs. We repeated this from
-six to seven hats and from seven to eight; for four players, random
-starts on four hats suffice.
+six to seven hats and from seven to eight. For four and five players,
+random starts on three or four hats suffice.
 
 \begin{theorem}\label{thm:bounds}
-$V_3 \ge 73225/261950 = 0.279538\ldots$ and
-$V_4 \ge 15191/64120 = 0.236915\ldots$
+$V_3 \ge 73225/261950 = 0.279538\ldots$,
+$V_4 \ge 15191/64120 = 0.236915\ldots$ and
+$V_5 \ge 1981/9602 = 0.206311\ldots$
 \end{theorem}
 
-(Lean: \lean{tendsto\_six}, \lean{tendsto\_four4}.) The proof is a
+(Lean: \lean{tendsto\_six}, \lean{tendsto\_four4},
+\lean{tendsto\_five3}.) The proof is a
 symmetric table on six hats with $73226$ wins for three players, a
-symmetric table on four hats with $15192$ wins for four players, and
-Theorem~\ref{thm:reset}. Both tables are in the Lean sources, and the
+symmetric table on four hats with $15192$ wins for four players, a
+symmetric table on three hats with $5944$ wins for five players, and
+Theorem~\ref{thm:reset}. The three tables are in the Lean sources, and the
 kernel counts their wins. Table~\ref{tab:players} lists all the tables;
 those on seven and eight hats, too large for the kernel as we encoded
 them, are counted by two programs written independently.
@@ -619,6 +631,12 @@ players & hats & wins & out of & limit & counted by \\
 4 & 3 & 886 & $2^{12}$ & 0.234873 & Lean \\
 4 & 4 & 15192 & $2^{16}$ & 0.236915 & Lean \\
 4 & 5 & 246459 & $2^{20}$ & 0.236370 & two programs \\
+5 & 4 & 205448 & $2^{20}$ & 0.202911 & \cite{BFG} \\
+5 & 3 & 5944 & $2^{15}$ & 0.206311 & Lean \\
+6 & 4 & 2984605 & $2^{24}$ & 0.187159 & \cite{BFG} \\
+6 & 4 & 2989107 & $2^{24}$ & 0.187442 & two programs \\
+7 & 4 & 43930664 & $2^{28}$ & 0.175306 & \cite{BFG} \\
+7 & 4 & 43932428 & $2^{28}$ & 0.175313 & two programs \\
 \bottomrule
 \end{tabular}
 \caption{Symmetric tables and the limit of their resets.}
@@ -632,8 +650,21 @@ table on four hats with $1125$ wins gives $1124/4046 = 0.2778$, and
 \cite{BFG}, written later by the same group, gives $0.279124$ as the best
 bound known; we take the $64/225$ for a slip.
 
+For $5$ to $8$ players the bounds of \cite{BFG} come from a rule on four
+hats: each player combines the positions of the lowest black hats of the
+stacks seen, bit by bit, and points at the position given by the result.
+These tables have exactly the wins listed in Table~\ref{tab:players} for
+\cite{BFG} (our programs find $651583633$ for eight players as well). For
+five players a search from a random table on three hats does better, and
+this is the bound of Theorem~\ref{thm:bounds}. For six and seven players
+random starts do worse than the rule; a search that starts from the table
+of the rule improves it a little, by $4502$ and $1764$ wins. For eight
+players the same search found nothing in an hour. The bounds for six and
+seven players, $V_6 \ge 0.187442$ and $V_7 \ge 0.175313$, rest on two
+programs.
+
 Two remarks. A table on three hats already beats the bound of \cite{BFG}
-for four players: resets weigh more on few hats. And for three players
+for four players and for five: resets weigh more on few hats. And for three players
 each hat added brings a little more; nothing indicates that these bounds
 are close to $V_3$ and $V_4$. For two players the same search, started
 from $\C_7$ and $\C_8$, finds nothing better than the Carter strategies.
@@ -698,7 +729,9 @@ strategy on three hats into a best strategy on four hats.
 \section{Formal verification, data and code}\label{sec:lean}
 
 The Lean~4 sources (directory \texttt{formal/hats} of \cite{web}, built
-against Mathlib) contain every statement cited with a Lean name. An
+against Mathlib) contain every statement cited with a Lean name. The
+names, the programs and the tables are those of the repository at its
+tag \texttt{hats-paper-v1}. An
 audit file prints the axioms of each theorem; all of them use the three
 standard axioms of Lean only, except the best score on four hats, which
 is obtained by running a certified search as a compiled program. For
@@ -726,7 +759,8 @@ Theorem~\ref{thm:valsub} & \lean{val\_sub} \\
 Theorem~\ref{thm:white} & \lean{tendsto\_whiteChain}, \lean{val\_c3} \\
 Theorem~\ref{thm:reset} & \lean{winsN\_reset}, \lean{resetCard\_add},
   \lean{tendsto\_rateN}, \lean{limitN\_eq} \\
-Theorem~\ref{thm:bounds} & \lean{tendsto\_six}, \lean{tendsto\_four4} \\
+Theorem~\ref{thm:bounds} & \lean{tendsto\_six}, \lean{tendsto\_four4},
+  \lean{tendsto\_five3} \\
 Proposition~\ref{prop:hint} & \lean{hitsTwo\_le\_hintWins} \\
 \bottomrule
 \end{tabular}
@@ -735,12 +769,22 @@ Proposition~\ref{prop:hint} & \lean{hitsTwo\_le\_hintWins} \\
 
 The tables of Table~\ref{tab:players} are text files of the repository
 (one digit per entry). The first sixteen hexadecimal digits of their
-SHA-256 sums are: six hats, \texttt{a2929fc0f57e9cbc}; seven hats,
-\texttt{567dd9eeed59d44b}; eight hats, \texttt{328f8a1d8aab5d51}; four
-players on three hats, \texttt{32a068d81a5a9c99}; four players on four
-hats, \texttt{3ab3840ccd415040}. The search programs, the plain scorers
-used for the recounts, and a record of the literature consulted are in
-the same repository.
+SHA-256 sums are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+3 players, 6 hats & \texttt{a2929fc0f57e9cbc} &
+4 players, 4 hats & \texttt{3ab3840ccd415040} \\
+3 players, 7 hats & \texttt{567dd9eeed59d44b} &
+5 players, 3 hats & \texttt{0317530a246abc6b} \\
+3 players, 8 hats & \texttt{328f8a1d8aab5d51} &
+6 players, 4 hats & \texttt{1d073e3440e1c894} \\
+4 players, 3 hats & \texttt{32a068d81a5a9c99} &
+7 players, 4 hats & \texttt{9f1883646a4b1104} \\
+\end{tabular}
+\end{center}
+The search programs, the plain scorers used for the recounts, and a
+record of the literature consulted are in the same repository.
 
 \section{Open questions}
 
@@ -922,7 +966,7 @@ strategy for every number of hats are from blog posts that the author
 wrote alone in 2020 \cite{R20}. The present work was done in November 2026 by the
 author in collaboration with Claude, an AI system made by Anthropic. The
 collaboration covered the mathematics (the substitution theorem and its
-consequences, the bounds for three and four players and for biased
+consequences, the bounds for three players and more and for biased
 coins, the remarks on upper bounds), the programs, the formal proofs and
 the writing of this text, most of which was drafted by Claude. The
 author set the questions, directed the work, read and questioned the

@@ -41,7 +41,7 @@
 #include <string.h>
 #include <time.h>
 
-#define MAXT 6
+#define MAXT 8
 #define MAXP (1 << MAXT)
 
 static int T, P;

@@ -163,15 +163,18 @@ From random tables, ten minutes each: 6 players 0.185739 (3 hats) and
 below. As for three players, the search has to start from a structured
 table.
 
-From the tables of `winkler.py` on 4 hats, fifteen minutes each:
+From the tables of `winkler.py` on 4 hats (runs of fifteen minutes,
+then of one hour at a colder temperature):
 
-    V_6 >= 2988693/15946868 = 0.187416...
+    V_6 >= 2989106/15946868 = 0.187442...
+    V_7 >= 43932427/250593742 = 0.175313...
 
-(`playersn/results/n6-t4-2988694.txt`, 2,988,694 wins against 2,984,605
-for the recipe; recounted by `scoren.py`; published: 0.187159). Five
+(`playersn/results/n6-t4-2989107.txt`, 2,989,107 wins against 2,984,605
+for the recipe; `n7-t4-43932428.txt`, 43,932,428 against 43,930,664;
+both recounted by `scoren.py`; published: 0.187159 and 0.175306). Five
 players from the recipe: 206,347 wins, limit 0.203800, less than the
-three-hat table. Seven and eight players: no better table found in
-fifteen minutes; the temperatures were not tuned for them.
+three-hat table. Eight players: nothing better than the recipe in one
+hour, at two temperatures.
 
 ## Next
 
