@@ -27,8 +27,8 @@
 \newcommand{\C}{\mathbf{C}}
 \newcommand{\repo}{\url{https://github.com/douzebis/blog.atlant.is}}
 
-\title{Substitutions and resets in Levine's hat game:\\
-a structure theorem and new lower bounds}
+\title{New bounds in Levine's hat game,\\
+and a substitution theorem}
 \author{Fr\'ed\'eric Ruget\thanks{Independent researcher, France.
 \texttt{fred@atlant.is}. ORCID \texttt{0009-0007-1956-602X}. This work
 is licensed under the Creative Commons Attribution 4.0 International
@@ -41,26 +41,30 @@ license (CC BY 4.0).}}
 \begin{abstract}
 In Levine's hat game each of $n$ players wears a stack of hats, black or
 white at random; each sees the stacks of the others and points at one hat
-of their own stack; they win when all the hats pointed at are black. We
-give an exact formula for the number of winning positions of a strategy
-obtained by putting one strategy in the place of a hat of another
-(\emph{substitution}), of which the resets and shifts used so far are
-cases. For two players it yields in one line a known family of strategies
-with $\lfloor 7\cdot 4^h/20\rfloor$ winning pairs on $h$ hats, a second way to add two hats with the best possible
-gain, and a reduction of the conjecture $V_2 = 7/20$ to finite stacks
-when both players use the same strategy.
-With the same tools we improve the best known lower bounds: for three
-players, $V_3 \ge 73225/261950 \approx 0.279538$; for four players,
-$V_4 \ge 15191/64120 \approx 0.236915$; for five players,
-$V_5 \ge 1981/9602 \approx 0.206311$; and for two players with hats
-black with probability $p \ne 1/2$, a bound that beats the published
-ones for most $p$. The statements, and the counts of the tables behind
-these three bounds, are checked in the Lean proof assistant. Tables
-counted by programs give slightly more for three, six and seven
-players, and a wider family of strategies, in which each player decides
-alone when to start again on the hats above, a little more again. In the
-other direction, an exhaustive computer search gives
-$V_3 \le 27/80 = 0.3375$, against $89/256 \approx 0.3477$.
+of their own stack; they win when all the hats pointed at are black. The
+best probability of winning, $V_n$, is not known for any $n \ge 2$. We
+improve the known bounds for three players and more. From above,
+$V_3 \le 27/80 = 0.3375$, against $89/256 \approx 0.3477$, by an
+exhaustive computer search in a game with hints. From below,
+$V_3 \ge 73225/261950 \approx 0.279538$,
+$V_4 \ge 15191/64120 \approx 0.236915$ and
+$V_5 \ge 1981/9602 \approx 0.206311$, from tables whose winning positions
+are counted inside the Lean proof assistant; tables counted by programs
+give a little more for three to seven players, in particular with a
+family of strategies in which each player decides alone when to start
+again on the hats above. For two players, where $V_2 = 7/20$ is
+conjectured, we give an exact formula for the number of winning positions
+of a strategy obtained by putting one strategy in the place of a hat of
+another (\emph{substitution}), of which the resets and shifts used so far
+are cases. It yields in one line the known strategies with
+$\lfloor 7\cdot 4^h/20\rfloor$ winning pairs on $h$ hats, a second way
+to add two hats with the best possible gain, and a reduction of the
+conjecture to finite stacks when both players use the same strategy; we
+also prove that each of these strategies is a best answer to itself, and
+give a lower bound for hats that are black with probability $p \ne 1/2$
+which beats the published ones for most $p$. The theorems, except
+the upper bound for three players, are checked in Lean; the text says
+which numbers rest on programs.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 91A12 (primary); 05A05, 60C05, 68V20
@@ -135,45 +139,22 @@ revises those posts, is \cite{web}.
 
 \subsection{Results}
 
-A \emph{strategy} on $h$ hats is a table that gives, for each stack seen,
-the position to point at. Good strategies are built from small ones by a
-few operations: \cite{BFG} uses \emph{resets}, which start the game again
-on the hats above when the lowest hats are all white or all black, and
-\cite{BCCZW} a ``combining construction''. Our first result is one
-formula that holds all of these.
+The results are of two kinds: new bounds for three players and more, and
+a structure theorem with its consequences for two players.
 
 \begin{itemize}
-\item \textbf{Substitution} (Theorem~\ref{thm:sub}). Put a strategy $s$
-  on $h$ hats in the place of the bottom hat of a strategy $m$ on $k+1$
-  hats. The result has $4^k(|H(s)|-1)+|H(m)|$ winning pairs of stacks,
-  where $|H(\cdot)|$ counts the winning pairs. So every strategy $m$ is
-  an \emph{operation} that adds $k$ hats, with a gain that does not
-  depend on $s$. Resets and shifts are substitutions
-  (Proposition~\ref{prop:instances}).
-\item \textbf{Consequences for two players} (Section~\ref{sec:two}).
-  The strategies $\C_h$ with
-  $\lfloor 7\cdot 4^h/20\rfloor$ winning pairs on $h$ hats, for every
-  $h$, which are stated with a sketch of proof in \cite{VW20}, follow in
-  one line, with a complete proof; so does the remark of Yeroshkin
-  \cite{VW20} that the conjecture $V_2 = 7/20$, for plans with one strategy for
-  both players, holds if and only if no
-  strategy on any number of hats wins one more pair than $\C_h$; an operation that
-  adds $k$ hats gains at most the best score on $k+1$ hats less $4^k$;
-  and there is a second operation that adds two hats with the best gain,
-  not equivalent to the first.
-\item \textbf{Biased coins} (Section~\ref{sec:bias}). When hats are
-  black with probability $p$, a strategy that plays the best strategy on
-  three hats on the first block of three hats that is not all white wins
-  with probability
-  $(3p^2-6p^3+8p^4-6p^5+2p^6)/(1-(1-p)^6)$. For $p$ from $1/20$ to
-  $8/20$ this is more than the strategies of \cite{BFG} and
-  \cite{BCCZW}; and $V_2(1-p) = V_2(p) + 1 - 2p$ carries the result to
-  $p > 1/2$.
-\item \textbf{More players} (Section~\ref{sec:players}). The reset of
-  \cite{BFG} for $n$ players has an exact count of winning positions
-  (Theorem~\ref{thm:reset}), from which the limit formula of \cite{BFG}
-  follows. A search that starts from a table made by a reset, instead of
-  a random table, then gives
+\item \textbf{An upper bound for three players}
+  (Section~\ref{sec:upper3}). By the method of hints of \cite{BFG} with
+  a new hint, and a search over all the plans of the third player,
+  \[ V_3 \;\le\; \frac{27}{80} = 0.3375 , \]
+  against $89/256 = 0.347656\ldots$ in \cite{BFG}. This rests on a
+  program, not on Lean.
+\item \textbf{Lower bounds for three to seven players}
+  (Section~\ref{sec:players}). The reset of \cite{BFG} for $n$ players
+  has an exact count of winning positions (Theorem~\ref{thm:reset}),
+  from which the limit formula of \cite{BFG} follows. A search that
+  starts from a table made by a reset, instead of a random table, then
+  gives
   \begin{gather*}
     V_3 \;\ge\; \frac{73225}{261950} = 0.279538\ldots ,
     \qquad
@@ -181,21 +162,50 @@ formula that holds all of these.
     V_5 \;\ge\; \frac{1981}{9602} = 0.206311\ldots
   \end{gather*}
   against $0.279124\ldots$, $0.231503\ldots$ and $0.202911\ldots$ in
-  \cite{BFG}.
+  \cite{BFG}; these three are checked in Lean down to the count of the
+  tables. Tables counted by programs give $V_6 \ge 0.187442$ and
+  $V_7 \ge 0.175313$, and a little more for three to six players with
+  tables in which an entry may say ``start again on the hats above'',
+  each player deciding alone; the value of such a table is given by a
+  theorem (Theorem~\ref{thm:up}).
+\item \textbf{Substitution} (Theorem~\ref{thm:sub}). For two players, a
+  \emph{strategy} on $h$ hats is a table that gives, for each stack
+  seen, the position to point at. Good strategies are built from small
+  ones by a few operations: the \emph{resets} of \cite{BFG}, which start
+  the game again on the hats above when the lowest hats are all white or
+  all black, the shifts of \cite{R20}, the ``combining construction'' of
+  \cite{BCCZW}. One formula holds all of these: put a strategy $s$ on
+  $h$ hats in the place of the bottom hat of a strategy $m$ on $k+1$
+  hats; the result has $4^k(|H(s)|-1)+|H(m)|$ winning pairs of stacks,
+  where $|H(\cdot)|$ counts the winning pairs. So every strategy $m$ is
+  an \emph{operation} that adds $k$ hats, with a gain that does not
+  depend on $s$ (Proposition~\ref{prop:instances}).
+\item \textbf{Consequences for two players} (Section~\ref{sec:two}).
+  The strategies $\C_h$ with $\lfloor 7\cdot 4^h/20\rfloor$ winning
+  pairs on $h$ hats, for every $h$, which are stated with a sketch of
+  proof in \cite{VW20}, follow in one line, with a complete proof; so
+  does the remark of Yeroshkin \cite{VW20} that the conjecture
+  $V_2 = 7/20$, for plans with one strategy for both players, holds if
+  and only if no strategy on any number of hats wins one more pair than
+  $\C_h$. An operation that adds $k$ hats gains at most the best score
+  on $k+1$ hats less $4^k$; there is a second operation that adds two
+  hats with the best gain, not equivalent to the first; and each $\C_h$
+  is a best answer to itself: no change on one stack gains a pair
+  (Proposition~\ref{prop:best}).
+\item \textbf{Biased coins} (Section~\ref{sec:bias}). When hats are
+  black with probability $p$, a strategy that plays the best strategy on
+  three hats on the first block of three hats that is not all white wins
+  with probability
+  $(3p^2-6p^3+8p^4-6p^5+2p^6)/(1-(1-p)^6)$. For $p$ from $1/20$ to
+  $8/20$ this is more than the strategies of \cite{BFG} and
+  \cite{BCCZW}; and $V_2(1-p) = V_2(p) + 1 - 2p$ \cite{BFG} carries the
+  result to $p > 1/2$.
 \end{itemize}
 
-\begin{itemize}
-\item \textbf{An upper bound for three players}
-  (Section~\ref{sec:upper3}). By the method of \cite{BFG} with a
-  different hint, and a search over all the plans of the third player,
-  \[ V_3 \;\le\; \frac{27}{80} = 0.3375 . \]
-  This rests on a program, not on Lean.
-\end{itemize}
-
-Section~\ref{sec:upper} relates the upper bounds on $V_2$ obtained from
-``hint games'' to the strategies $\C_h$, and
-Section~\ref{sec:programs} reports what exhaustive searches say of the
-best strategies on up to five hats.
+Section~\ref{sec:upper} also relates the upper bounds on $V_2$ obtained
+from hint games to the strategies $\C_h$, and Section~\ref{sec:programs}
+reports what exhaustive searches say of the best strategies on up to
+five hats.
 
 \subsection{What is checked, and how}
 
