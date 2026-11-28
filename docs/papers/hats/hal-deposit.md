@@ -24,7 +24,7 @@ the paper the commit of the repository that the Lean names refer to.
 |---|---|
 | Type of document | Preprint, working paper (Pré-publication, document de travail) |
 | Title | Substitutions and resets in Levine's hat game: a structure theorem and new lower bounds |
-| Author | Frédéric Ruget; IdHAL `douzebis`; ORCID `0009-0007-1956-602X`; email `fred@atlant.is`; independent researcher, no research structure |
+| Author | Frédéric Ruget; IdHAL `douzebis`; ORCID `0009-0007-1956-602X`; email `fred@atlant.is`; affiliation: the structure "Chercheur indépendant = Independent researcher" of HAL's directory (HAL requires at least one affiliated author) |
 | Language | English |
 | Domain | Mathematics [math] / Combinatorics [math.CO]; second: Probability [math.PR]; third: Computer Science / Logic in Computer Science [cs.LO] |
 | Keywords | hat puzzles; Levine's hat problem; cooperative games; lower bounds; formal proof; Lean |
