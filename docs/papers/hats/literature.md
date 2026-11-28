@@ -78,3 +78,14 @@ Bouquet et al.; no statement of the substitution theorem; upper bounds
 as listed in the stock document. Limits of the check: Google Scholar
 could not be queried; forums (MathOverflow, Reddit) were not searched
 one by one; items 1 to 5 above could hold something.
+
+## Read on 2026-11-28, on a neighboring game
+
+N. Eldredge, *A probabilistic look at the infinite hat-guessing game*,
+arXiv:2508.02828v2 (2025): infinitely many players each guess the color
+of their own hat. Not Levine's game. Main result: for every measurable
+strategy the set of players who guess right has lower density at most
+1/2 and upper density at least 1/2, almost surely; proof by the fact
+that a player's success is independent of what the player sees, and
+martingale convergence. Use for us: none directly; it sent us back to
+the level-one formulation of Heilman and Tamuz (track 23).
