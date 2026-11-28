@@ -1,0 +1,18 @@
+hint to B: A3:55, 8 rows, 8 columns: aa 55 66 99 5a a5 96 69 heuristic, 7 classes, 1204324 steps: found 768/2048 = 3/8 = 0.375000  5 3 2 3 4 2 4 2  3 6 3 1 2 4 2 5 hint to B: A3:55, 8 rows, 8 columns: aa 55 66 99 5a a5 96 69 heuristic, 6 classes, 2427835 steps: found 384/1024 = 3/8 = 0.375000  2 5 0 2 5 2 5 0  3 2 4 0 2 3 0 4 hint to B: A3:55, 8 rows, 8 columns: aa 55 66 99 5a a5 96 69 heuristic, 5 classes, 3743835 steps: found 192/512 = 3/8 = 0.375000  0 2 0 4 4 3 4 1  2 0 1 0 2 4 1 2 
+
+
+hint to B: A3:0f, 8 rows, 8 columns: aa 55 cc 33 66 99 f0 f heuristic, 5 classes, 4433537 steps: found 181/512 = 181/512 = 0.353516  3 0 0 2 4 1 0 1  4 3 2 3 2 4 1 0 hint to B: A3:0f, 8 rows, 8 columns: aa 55 cc 33 66 99 f0 f heuristic, 6 classes, 1955622 steps: found 363/1024 = 363/1024 = 0.354492  4 3 1 5 2 0 0 5  3 2 3 1 1 2 5 1 hint to B: A3:0f, 8 rows, 8 columns: aa 55 cc 33 66 99 f0 f heuristic, 7 classes, 1232980 steps: found 726/2048 = 363/1024 = 0.354492  2 4 1 3 5 6 3 5  4 6 3 4 6 3 6 3 
+
+
+hint to B: A3:0b, 8 rows, 6 columns: aa 55 cc 33 f0 f heuristic, 5 classes, 5864388 steps: found 144/384 = 3/8 = 0.375000  2 4 3 1 0 4  0 2 2 3 3 0 hint to B: A3:0b, 8 rows, 6 columns: aa 55 cc 33 f0 f heuristic, 6 classes, 2484249 steps: found 288/768 = 3/8 = 0.375000  0 3 4 3 5 0  5 0 3 2 0 4 
+hint to B: A3:0b, 8 rows, 6 columns: aa 55 cc 33 f0 f heuristic, 7 classes, 1233847 steps: found 576/1536 = 3/8 = 0.375000  3 4 3 2 0 2  4 6 2 6 2 6 
+
+hint to B: A3:1f, 8 rows, 10 columns: aa 55 cc 33 66 99 f0 f 5a a5 heuristic, 5 classes, 3762891 steps: found 229/640 = 229/640 = 0.357812  4 0 2 3 1 4 1 4 2 3  0 2 1 2 0 1 0 1 1 2 hint to B: A3:1f, 8 rows, 10 columns: aa 55 cc 33 66 99 f0 f 5a a5 heuristic, 6 classes, 2474809 steps: found 459/1280 = 459/1280 = 0.358594  3 0 4 5 2 1 1 2 5 4  5 3 5 2 3 2 2 3 2 5 hint to B: A3:1f, 8 rows, 10 columns: aa 55 cc 33 66 99 f0 f 5a a5 heuristic, 7 classes, 956432 steps: found 918/2560 = 459/1280 = 0.358594  4 6 0 6 0 4 0 4 0 6  6 1 2 0 4 5 4 5 2 0 
+
+
+hint to B: A3:3f, 8 rows, 12 columns: aa 55 cc 33 66 99 f0 f 5a a5 3c c3 heuristic, 6 classes, 2245097 steps: found 534/1536 = 89/256 = 0.347656  3 5 4 5 3 4 3 4 4 5 3 5  2 3 5 1 4 0 4 0 5 1 2 3 hint to B: A3:3f, 8 rows, 12 columns: aa 55 cc 33 66 99 f0 f 5a a5 3c c3 heuristic, 5 classes, 5358789 steps: found 266/768 = 133/384 = 0.346354  4 1 3 2 4 0 0 4 2 3 1 3  1 2 2 0 0 1 1 0 0 2 2 1 hint to B: A3:3f, 8 rows, 12 columns: aa 55 cc 33 66 99 f0 f 5a a5 3c c3 heuristic, 7 classes, 1245303 steps: found 1068/3072 = 89/256 = 0.347656  3 4 2 3 2 4 4 2 3 2 4 3  4 6 3 0 5 2 2 5 1 3 6 4 
+
+
+hint to B: 6:23,26,2c,38,31,b,16,d,1a,15, 6 rows, 10 columns: 23 26 2c 38 31 b 16 d 1a 15 heuristic, 5 classes, 8479879 steps: found 216/640 = 27/80 = 0.337500  2 2 1 4 0 1 3 1 3 0  0 0 2 3 1 4 1 2 4 1 hint to B: 6:23,26,2c,38,31,b,16,d,1a,15, 6 rows, 10 columns: 23 26 2c 38 31 b 16 d 1a 15 heuristic, 7 classes, 2058973 steps: found 864/2560 = 27/80 = 0.337500  1 4 4 5 1 3 4 3 5 0  4 5 0 1 4 4 5 0 1 3 hint to B: 6:23,26,2c,38,31,b,16,d,1a,15, 6 rows, 10 columns: 23 26 2c 38 31 b 16 d 1a 15 heuristic, 6 classes, 4314593 steps: found 432/1280 = 27/80 = 0.337500  2 1 5 0 0 2 3 5 2 3  0 3 2 5 5 0 1 2 1 2 
+
+

@@ -51,7 +51,10 @@ hats black with probability p different from 1/2, a bound that beats the
 published ones for most p. The statements, and the counts of the tables
 behind these three bounds, are checked in the Lean proof assistant.
 Tables counted by programs give slightly more for three, six and seven
-players.
+players, and a wider family of strategies, in which each player decides
+alone when to start again on the hats above, a little more again. In the
+other direction, an exhaustive computer search gives V_3 <= 27/80 =
+0.3375, against 89/256 = 0.3477.
 
 ## Not in the paper (state of 2026-11-28)
 

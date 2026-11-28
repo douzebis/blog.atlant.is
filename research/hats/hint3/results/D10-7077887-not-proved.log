@@ -1,0 +1,14 @@
+hint to B: 6:31,b,26,16,d,38,2c,1a,15,23, 6 rows, 10 columns: 31 b 26 16 d 38 2c 1a 15 23
+5 frames, each column in at least 3; 120 symmetries, used on the first 20 elements
+target N = 7077887: a partial partition is dropped when the frames sum to less than 21233661
+at the root the frames sum to 21872640 (0.347656 per pair)
+4291 partial partitions of the first 10 elements survive
+checkpoint /tmp/nix-shell-1630-3339097864/claude-1000/-home-experiment-code-blog-atlant-is/86682dd9-0aa2-44f7-a3c1-070fad5de4f2/scratchpad/h3check/minus1.ckpt: 0 tasks already done
+1000 of 4291 tasks done, 2 s
+2000 of 4291 tasks done, 21 s
+3000 of 4291 tasks done, 268 s
+ABOVE 7077888, 5 classes, orbit of 60: 0 1 0 2 3 0 3 0 4 2 1 3 4 0 1 3 2 4 0 1
+4000 of 4291 tasks done, 509 s
+nodes while the first 10 elements were placed: 1 1 2 5 7 16 29 110 330 1435 4291
+nodes after that (columns): 83204161; dropped by the rule of the rest: 6356928496; complete partitions scored: 1; 603 s
+NOT proved: 1 partitions above N were met

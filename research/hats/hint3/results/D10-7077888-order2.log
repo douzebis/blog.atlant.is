@@ -1,0 +1,12 @@
+hint to B: 6:23,26,2c,38,31,b,16,d,1a,15, 6 rows, 10 columns: 23 26 2c 38 31 b 16 d 1a 15
+5 frames, each column in at least 3; 120 symmetries, used on the first 20 elements
+target N = 7077888: a partial partition is dropped when the frames sum to less than 21233664
+at the root the frames sum to 21872640 (0.347656 per pair)
+81476 partial partitions of the first 12 elements survive
+checkpoint runs/D10-order2.ckpt: 0 tasks already done
+equal 7077888, 5 classes, orbit of 60: 0 1 0 1 0 2 3 2 2 3 1 4 4 0 1 4 3 0 4 0
+nodes while the first 12 elements were placed: 1 1 2 5 7 22 47 184 543 1902 4352 20875 81476
+nodes after that (columns): 168090916; dropped by the rule of the rest: 13491526064; complete partitions scored: 1; 1724 s
+PROVED: for every partition (n classes), 2^(20-n) * sum over the colorings of best(x) <= 7077888,
+  i.e. value <= 7077888/20971520 = 27/80 = 0.337500
+equality: 1 orbits, 60 partitions in all

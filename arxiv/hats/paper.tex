@@ -58,7 +58,9 @@ ones for most $p$. The statements, and the counts of the tables behind
 these three bounds, are checked in the Lean proof assistant. Tables
 counted by programs give slightly more for three, six and seven
 players, and a wider family of strategies, in which each player decides
-alone when to start again on the hats above, a little more again.
+alone when to start again on the hats above, a little more again. In the
+other direction, an exhaustive computer search gives
+$V_3 \le 27/80 = 0.3375$, against $89/256 \approx 0.3477$.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 91A12 (primary); 05A05, 60C05, 68V20
@@ -95,7 +97,8 @@ decreases strictly with $n$ \cite{FKK21,AFKK}, and \cite{BFG} gives
 $V_3 \ge 9119/32670$ and $V_4 \ge 14844/64120$, from tables found by a
 search, due to Reyes and Carter, and bounds for $5$ to $12$ players from
 an explicit rule, among which $V_5 \ge 0.202911$, $V_6 \ge 0.187159$ and
-$V_7 \ge 0.175306$.
+$V_7 \ge 0.175306$. For three players the only upper bound below those
+for two is $V_3 \le 89/256$ \cite{BFG}.
 
 \subsection{Earlier constructions}
 
@@ -179,6 +182,14 @@ formula that holds all of these.
   \end{gather*}
   against $0.279124\ldots$, $0.231503\ldots$ and $0.202911\ldots$ in
   \cite{BFG}.
+\end{itemize}
+
+\begin{itemize}
+\item \textbf{An upper bound for three players}
+  (Section~\ref{sec:upper3}). By the method of \cite{BFG} with a
+  different hint, and a search over all the plans of the third player,
+  \[ V_3 \;\le\; \frac{27}{80} = 0.3375 . \]
+  This rests on a program, not on Lean.
 \end{itemize}
 
 Section~\ref{sec:upper} relates the upper bounds on $V_2$ obtained from
@@ -860,6 +871,85 @@ with $d \le 6$, these triples are the only obstruction (a result of
 programs). The conjecture would follow from a proof that the expected
 number of equations given up is at least $2^d/20 - o(2^d)$.
 
+\subsection{Three players: $V_3 \le 27/80$}\label{sec:upper3}
+
+The statements of this subsection are results of a program.
+
+In \cite{BFG} the bound $V_3 \le 89/256$ is obtained with two hints.
+A hint to a player is a matrix of $0$ and $1$ whose columns have as many
+$0$ as $1$: the referee announces that the player's stack is one of the
+columns, each as likely as the others; the rows are the kinds of levels
+of the stack, each level being of a kind chosen uniformly and
+independently. The other players see which column it is, and the player
+points at a kind of level. Whatever the columns, the player's hats are
+fair and independent, so a hint only adds information and the value of
+the game with hints is an upper bound on $V_3$. In \cite{BFG}, Alice
+gets the matrix with two rows and the two columns $10$, $01$ (her stack
+is one of two complementary stacks), Bob the matrix with four rows and
+the six columns of weight two, and Carol no hint. Carol sees one of
+$2 \cdot 6 = 12$ pairs of columns, so her plan is a partition of these
+$12$ pairs into classes, one class for each level that she may point at;
+the hats of these levels are fair bits, and for each of their colorings
+Alice and Bob, who see it, answer as well as they can. The value of the
+game is the largest mean of the number of pairs won, over all the
+partitions.
+
+We keep Alice's hint and give Bob six kinds of levels and ten columns:
+the blocks of the design in which any two of six points lie in exactly
+two blocks of three points,
+\[
+\begin{gathered}
+  \{0,4,5\},\ \{0,1,3\},\ \{1,2,5\},\ \{1,2,4\},\ \{0,2,3\},\\
+  \{3,4,5\},\ \{2,3,5\},\ \{1,3,4\},\ \{0,2,4\},\ \{0,1,5\},
+\end{gathered}
+\]
+a column having a $1$ at the levels of its block.
+
+\begin{theorem}\label{thm:upper3}
+With these hints every plan of Carol, that is every partition of the
+$20$ pairs of columns, wins with probability at most $27/80$, and
+exactly $60$ partitions reach it. Hence $V_3 \le 27/80 = 0.3375$.
+\end{theorem}
+
+The proof is a search over the partitions of the $20$ pairs, of which
+there are about $5 \cdot 10^{13}$, with three rules to drop a partial
+partition together with all the partitions that extend it. With Alice's
+hint, if Bob answers the row $r_0$ to Alice's first column and $r_1$ to
+her second, a column $c$ of Bob is won exactly when Bob's row $r_0$ has
+a $1$ in $c$ and the class of the pair $(0,c)$ is black, or the same
+with $r_1$ and $(1,c)$; write $\mathrm{best}(x)$ for the largest number
+of columns won, over $(r_0,r_1)$, for a coloring $x$ of the classes.
+\emph{(a)} For sets of columns that cover each column at least $k$
+times, $k\,\mathrm{best}(x)$ is at most the sum of the same quantity
+restricted to each set, since a maximum of a sum is at most the sum of
+the maxima; the restricted quantities are tabulated for all the
+partitions of the pairs of each set (five sets of six columns, on each
+of which Bob's hint is that of \cite{BFG}). \emph{(b)} The $60$
+permutations of the six levels that keep the set of blocks, and the
+exchange of Alice's two columns, do not change the value; a partial
+partition is dropped when one of them sends it, whatever its
+extension, to a partition that comes earlier in the order of the search.
+\emph{(c)} The columns not yet placed add at most their own best value,
+found by plain enumeration.
+
+The program reproduces the case of \cite{BFG} by plain enumeration of
+its $4213597$ partitions ($89/256$, with $16$ optimal partitions), and
+with the rules; on a hint with seven columns the enumeration of
+$190899322$ partitions and the search with the rules agree on the
+maximum and on the optimal partitions. For the hint above, the search
+was run with two orders of the columns and once without rule (a): each
+run proves the bound and finds the same $60$ partitions; with the
+target one unit lower the search fails, as it must. A second program,
+written independently, which computes the value of a plan from the
+definition of the game and looks for good plans by annealing, finds
+$27/80$ and no more. The search takes about ten minutes on six threads.
+
+By annealing, the hint with the fourteen affine columns on eight levels
+would give about $0.3265$ and the hint with the twenty columns of weight
+three on six levels about $0.3289$; proving either is out of reach of
+this program. Among a hundred random hints of ten or twelve columns none
+does better than $0.342$: the design above is special.
+
 \section{The best strategies on few hats}\label{sec:programs}
 
 The statements of this section are results of programs. An exhaustive
@@ -1177,7 +1267,8 @@ family $\C_h$) was written by the author alone; what it owes to earlier
 work is said in the introduction. The present work was done in November 2026 by the
 author in collaboration with Claude, an AI system made by Anthropic. The
 collaboration covered the mathematics (the substitution theorem and its
-consequences, the bounds for three players and more and for biased
+consequences, the lower bounds for three players and more, the upper
+bound for three players, the bounds for biased
 coins, the remarks on upper bounds), the programs, the formal proofs and
 the writing of this text, most of which was drafted by Claude. The
 author set the questions, directed the work, read and questioned the

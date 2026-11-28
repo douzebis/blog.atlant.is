@@ -1,0 +1,16 @@
+hint to B: 6:31,b,26,16,d,38,2c,1a,15,23, 6 rows, 10 columns: 31 b 26 16 d 38 2c 1a 15 23
+5 frames, each column in at least 3; 120 symmetries, used on the first 20 elements
+target N = 7077888: a partial partition is dropped when the frames sum to less than 21233664
+at the root the frames sum to 21872640 (0.347656 per pair)
+4291 partial partitions of the first 10 elements survive
+checkpoint /tmp/nix-shell-1630-3339097864/claude-1000/-home-experiment-code-blog-atlant-is/86682dd9-0aa2-44f7-a3c1-070fad5de4f2/scratchpad/h3check/main.ckpt: 0 tasks already done
+1000 of 4291 tasks done, 3 s
+2000 of 4291 tasks done, 29 s
+3000 of 4291 tasks done, 266 s
+equal 7077888, 5 classes, orbit of 60: 0 1 0 2 3 0 3 0 4 2 1 3 4 0 1 3 2 4 0 1
+4000 of 4291 tasks done, 528 s
+nodes while the first 10 elements were placed: 1 1 2 5 7 16 29 110 330 1435 4291
+nodes after that (columns): 83204161; dropped by the rule of the rest: 6356928496; complete partitions scored: 1; 632 s
+PROVED: for every partition (n classes), 2^(20-n) * sum over the colorings of best(x) <= 7077888,
+  i.e. value <= 7077888/20971520 = 27/80 = 0.337500
+equality: 1 orbits, 60 partitions in all

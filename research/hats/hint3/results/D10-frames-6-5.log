@@ -1,0 +1,20 @@
+hint to B: 6:23,26,2c,38,31,b,16,d,1a,15, 6 rows, 10 columns: 23 26 2c 38 31 b 16 d 1a 15
+frame 3f0 (6 columns): maximum 18432/49152 = 0.375000, reached by 38504 partitions
+frame 3d8 (6 columns): maximum 18432/49152 = 0.375000, reached by 104437 partitions
+frame 3b8 (6 columns): maximum 18432/49152 = 0.375000, reached by 93556 partitions
+frame 2f8 (6 columns): maximum 18432/49152 = 0.375000, reached by 24116 partitions
+frame 374 (6 columns): maximum 18432/49152 = 0.375000, reached by 2405 partitions
+frame 2f4 (6 columns): maximum 18432/49152 = 0.375000, reached by 29130 partitions
+frame fa (6 columns): maximum 17088/49152 = 0.347656, reached by 32 partitions
+frame 3e0 (5 columns): maximum 3840/10240 = 0.375000, reached by 4787 partitions
+frame 3d0 (5 columns): maximum 3840/10240 = 0.375000, reached by 10867 partitions
+frame 3b0 (5 columns): maximum 3840/10240 = 0.375000, reached by 9814 partitions
+frame 1f0 (5 columns): maximum 3840/10240 = 0.375000, reached by 3246 partitions
+frame 358 (5 columns): maximum 3840/10240 = 0.375000, reached by 43833 partitions
+frame 1d8 (5 columns): maximum 3840/10240 = 0.375000, reached by 7836 partitions
+frame f8 (5 columns): maximum 3840/10240 = 0.375000, reached by 1638 partitions
+frame 274 (5 columns): maximum 3840/10240 = 0.375000, reached by 2120 partitions
+
+real	0m52.455s
+user	5m5.434s
+sys	0m0.274s

@@ -1,0 +1,10 @@
+hint to B: 6:31,b,26,16,d,38,2c, 6 rows, 7 columns: 31 b 26 16 d 38 2c
+190899322 partitions of 14 elements; maximum of 2^(14-n) sum best(x): 80640, reached by 36 partitions
+PROVED by exhaustion: the maximum value is 80640/229376 = 45/128 = 0.351562
+one optimal partition (6 classes):
+ 0 0 2 4 4 2 2
+ 1 2 3 0 5 4 3
+
+real	4m16.281s
+user	10m36.219s
+sys	0m0.133s

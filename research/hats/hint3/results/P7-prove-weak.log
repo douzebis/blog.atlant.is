@@ -1,0 +1,10 @@
+hint to B: 6:31,b,26,16,d,38,2c, 6 rows, 7 columns: 31 b 26 16 d 38 2c
+7 frames, each column in at least 1; 6 symmetries, used on the first 14 elements
+target N = 80640: a partial partition is dropped when the frames sum to less than 80640
+at the root the frames sum to 86016 (0.375000 per pair)
+16384 partial partitions of the first 10 elements survive
+nodes while the first 10 elements were placed: 1 1 2 5 7 26 79 301 686 3453 16384
+nodes after that (columns): 16392; dropped by the rule of the rest: 629713; complete partitions scored: 6; 0 s
+PROVED: for every partition (n classes), 2^(14-n) * sum over the colorings of best(x) <= 80640,
+  i.e. value <= 80640/229376 = 45/128 = 0.351562
+equality: 6 orbits, 36 partitions in all

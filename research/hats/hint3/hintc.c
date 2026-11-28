@@ -23,7 +23,7 @@
 
    usage: hintc HINT_A HINT_B L SECONDS SEED
    hints: I2, W4, W4h (4 of the 6 columns), A3, A3h (7 columns, one of
-   each pair), W6
+   each pair), W6, D10 (6 rows, the 10 blocks of the 2-(6,3,2) design)
 
    No input or output other than the standard streams. */
 
@@ -74,6 +74,13 @@ static int make(hint *h, const char *name) {
         h->m = 4;
         for (int c = 0; c < 4; c++)
             for (int r = 0; r < 4; r++) h->bit[r][c] = (cols[c] >> r) & 1;
+    } else if (!strcmp(name, "D10")) {
+        /* the ten blocks of the 2-(6,3,2) design, as sets of rows */
+        static const int cols[10] = {0x31, 0x0b, 0x26, 0x16, 0x0d, 0x38, 0x2c, 0x1a, 0x15, 0x23};
+        h->k = 6;
+        h->m = 10;
+        for (int c = 0; c < 10; c++)
+            for (int r = 0; r < 6; r++) h->bit[r][c] = (cols[c] >> r) & 1;
     } else return 0;
     return 1;
 }
