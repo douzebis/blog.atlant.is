@@ -41,3 +41,18 @@ roles; games with independent sources where each party chooses an
 index; the level-one weight summed over the parts of a partition of the
 cube (only the Gaussian line above); who cites Buhler et al. beyond the
 papers we have (the citation service refused most requests).
+
+## Added by our own searches (2026-11-28), on neighboring subjects
+
+Again nothing read; search results only.
+
+| # | Paper | What the search result says | Why read it |
+|---|---|---|---|
+| 16 | L. Babai, N. Nisan, M. Szegedy, *Multiparty protocols, pseudorandom generators for logspace, and time-space trade-offs* (1992); lecture notes on the number-on-forehead model (Viola; Pitassi) | the discrepancy of cylinder intersections by repeated Cauchy-Schwarz | track 25: the hat game has exactly this information structure |
+| 17 | Z. Kelley, S. Lovett, R. Meka, *Explicit separations between randomized and deterministic number-on-forehead communication*, arXiv:2308.12451 (number to confirm) | new bounds on cylinder intersections for three players | track 25 |
+| 18 | C. Papadimitriou, M. Yannakakis, *On the value of information in distributed decision-making*, PODC 1991 | three agents, independent inputs, no communication: the optimal rule is intricate | track 27 |
+| 19 | C. Georgiades, M. Mavronicolas, P. Spirakis, *Optimal, distributed decision-making: the case of no communication*, FCT 1999 | the same for n agents, by polynomial conditions | track 27 |
+| 20 | H. Mignoty, A. Renard, M. Rigo, M. Whiteland, on combinatorial games and the prover Walnut (title to confirm) | statements about games tested automatically when the positions are recognized by a finite automaton | track 26 |
+| 21 | *On the most discriminative Boolean functions for correlated sources*, arXiv:2607.28162 (authors to confirm) | not seen beyond the title | (a): which Boolean functions separate correlated sources best |
+| 22 | S. Butler, M. Hajiaghayi, R. Kleinberg, T. Leighton, *Hat guessing games* (SIAM J. Discrete Math.) | hat guessing through the hypercube | background; techniques for "all must be right" |
+
