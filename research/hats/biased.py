@@ -11,9 +11,12 @@ Each hat is black with probability p (and q = 1 - p).  The value of a
 strategy is the probability that both players point at a black hat.
 
 Published lower bounds on the best value V(p): the strategies S1 to S4 of
-Buhler et al. (arXiv:1407.4711v8, Section 2.2) and the bound U3 of
-arXiv:2508.01737 (its formula is taken from a summary of that paper and
-was not read in the original).
+Buhler et al. (arXiv:1407.4711v8, Section 2.2, the four win rates
+displayed there) and the bound U3 of Bouquet et al. (arXiv:2508.01737v2,
+the theorem that defines U_3(p), for p < 0.312...), all read in the
+sources of the papers; and what the exchange of the colors makes of
+them, V(p; S^d) = 2p - 1 + V(1 - p; S) (the lemma on dual strategies of
+Buhler et al.).
 
 1. Substitution (Theorem 6 of the article) with a biased coin.  Put a
    strategy s on n hats in the place of the bottom hat of a strategy m on
@@ -173,6 +176,35 @@ def s1(p: N) -> N:
     )
 
 
+def s2(p: N) -> N:
+    return p * (1 - p + p**2 + p**3) / (2 - 3 * p + 3 * p**2)
+
+
+def s4(p: N) -> N:
+    top = p * (
+        1 + 7 * p - 21 * p**2 + 35 * p**3 - 20 * p**4 - 14 * p**5 + 40 * p**6
+        - 48 * p**7 + 40 * p**8 - 22 * p**9 + 7 * p**10 - p**11
+    )  # fmt: skip
+    bottom = (
+        (1 - p + p**2) * (1 + p - p**2) * (2 - 2 * p + p**2)
+        * (1 + p**2) * (1 + p) * (2 - p)
+    )  # fmt: skip
+    return top / bottom
+
+
+def published_best(p: N) -> N:
+    """The best of S1 to S4, of U3 where it is stated (p < 1/2), and of
+    their duals."""
+    q = 1 - p
+    known = [f(p) for f in (s1, s2, s3, s4)]
+    known += [f(q) + 2 * p - 1 for f in (s1, s2, s3, s4)]
+    if 2 * p < 1:
+        known.append(u3(p))
+    if 2 * p > 1:
+        known.append(u3(q) + 2 * p - 1)
+    return max(known)
+
+
 def s3(p: N) -> N:
     return (
         p
@@ -212,7 +244,7 @@ def check_nine_hats() -> bool:
         f"nine hats, p = 3/10: exactly {exact} = {float(exact):.6f};"
         f" S1 {float(s1(p)):.6f}, U3 {float(u3(p)):.6f}"
     )
-    return exact > max(s1(p), u3(p))
+    return exact > published_best(p)
 
 
 def main() -> int:
@@ -227,8 +259,7 @@ def main() -> int:
     ok = gap < 1e-12 and check_nine_hats()
     for i in range(1, 20):
         p = Fraction(i, 20)
-        known = [s1(p), s3(p)] + ([u3(p)] if 2 * p < 1 else [])
-        published = max(known)
+        published = published_best(p)
         simple = white_resets(p) if 2 * p <= 1 else white_resets(1 - p) + 2 * p - 1
         chain, _ = best_chain(float(p), cands)
         print(

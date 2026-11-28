@@ -10,8 +10,10 @@ import Hats.Describe
 
 No strategy does better than 1 hit out of 4 on one hat, and than 5 hits
 out of 16 on two hats: the Carter strategies are optimal there.  For
-three, four and five hats the article relies on searches by computer,
-which are not redone here.
+three hats see `best_three` (by the kernel) and for four hats
+`Hats/SearchNative.lean` (a certified search, compiled); for five hats
+the article relies on searches by computer, which are not redone in
+Lean.
 -/
 
 namespace Hats

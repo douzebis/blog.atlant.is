@@ -47,7 +47,8 @@ obtained by putting one strategy in the place of a hat of another
 (\emph{substitution}), of which the resets and shifts used so far are
 cases. For two players it yields in one line a known family of strategies
 with $\lfloor 7\cdot 4^h/20\rfloor$ winning pairs on $h$ hats, a second way to add two hats with the best possible
-gain, and a reduction of the conjecture $V_2 = 7/20$ to finite stacks.
+gain, and a reduction of the conjecture $V_2 = 7/20$ to finite stacks
+when both players use the same strategy.
 With the same tools we improve the best known lower bounds: for three
 players, $V_3 \ge 73225/261950 \approx 0.279538$; for four players,
 $V_4 \ge 15191/64120 \approx 0.236915$; for five players,
@@ -56,7 +57,8 @@ black with probability $p \ne 1/2$, a bound that beats the published
 ones for most $p$. The statements, and the counts of the tables behind
 these three bounds, are checked in the Lean proof assistant. Tables
 counted by programs give slightly more for three, six and seven
-players.
+players, and a wider family of strategies, in which each player decides
+alone when to start again on the hats above, a little more again.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 91A12 (primary); 05A05, 60C05, 68V20
@@ -86,8 +88,8 @@ bounds for two players are
   \frac{7}{20} \;\le\; V_2 \;\le\; \frac{81}{224} ,
 \]
 both from \cite{BFG}, and $V_2 = 7/20$ is conjectured. The upper bound
-was lowered to $57/160$ and, according to a recent computer-assisted
-note that has not been reviewed, to $17/48$ \cite{Ya26}; an analytic
+was lowered to $57/160$ and then to $17/48$ according to a recent
+computer-assisted note that has not been reviewed \cite{Ya26}; an analytic
 bound without computer is in \cite{HT25}. For more players, $V_n$
 decreases strictly with $n$ \cite{FKK21,AFKK}, and \cite{BFG} gives
 $V_3 \ge 9119/32670$ and $V_4 \ge 14844/64120$, from tables found by a
@@ -150,7 +152,8 @@ formula that holds all of these.
   $\lfloor 7\cdot 4^h/20\rfloor$ winning pairs on $h$ hats, for every
   $h$, which are stated with a sketch of proof in \cite{VW20}, follow in
   one line, with a complete proof; so does the remark of Yeroshkin
-  \cite{VW20} that the conjecture $V_2 = 7/20$ holds if and only if no
+  \cite{VW20} that the conjecture $V_2 = 7/20$, for plans with one strategy for
+  both players, holds if and only if no
   strategy on any number of hats wins one more pair than $\C_h$; an operation that
   adds $k$ hats gains at most the best score on $k+1$ hats less $4^k$;
   and there is a second operation that adds two hats with the best gain,
@@ -188,8 +191,10 @@ best strategies on up to five hats.
 Every numbered theorem, proposition and corollary of
 Sections~\ref{sec:game} to~\ref{sec:players} is stated and proved in the
 Lean~4 proof assistant with Mathlib; the names of the Lean theorems are
-given after each statement and collected in
-Section~\ref{sec:lean}. This includes the three bounds displayed above:
+given after each statement, and the main ones are collected in
+Section~\ref{sec:lean}. The quantities $V_n$ and $V_2(p)$ are not
+defined in Lean: for a lower bound, Lean proves that the win rates of an
+explicit sequence of strategies on finite stacks tend to the bound. This includes the three bounds displayed above:
 the tables are part of the Lean sources, and the kernel of Lean counts
 their winning positions one by one, so that no program has to be
 trusted. Where a statement rests on a program instead, the text says so.
@@ -210,8 +215,13 @@ Unless said otherwise both players use the same strategy. A pair of
 stacks $(t,u)$ is a \emph{hit} of $s$ when $t_{s(u)} = 1$ and
 $u_{s(t)} = 1$. We write $H(s)$ for the set of hits; the win rate of $s$
 is $|H(s)|/4^h$. A strategy on $h$ hats is also a strategy on more hats,
-with the same win rate, so $V_2$ is the supremum of the win rates over
-all $h$, and no finite stack attains $7/20$: a win rate on $h$ hats is a
+with the same win rate. The supremum of the win rates over all $h$ is
+therefore a lower bound on $V_2$; it is the value of the game for plans
+in which both players use the same strategy, and we do not know of a
+proof that it equals $V_2$. All the lower bounds of this paper are of
+this kind, and what Section~\ref{sec:two} says of the conjecture
+$V_2 = 7/20$ is said for such plans; Section~\ref{sec:upper} allows two
+strategies. No finite stack attains $7/20$: a win rate on $h$ hats is a
 multiple of $4^{-h}$.
 
 Three elementary facts are used throughout.
@@ -344,6 +354,12 @@ $16|H(s)|+6$ hits (double).
 \lean{ls\_eq\_sub}, \lean{rs\_eq\_sub}, \lean{ds\_eq\_sub}; the counts
 are also proved directly: \lean{hits\_lr}, \lean{hits\_rr},
 \lean{hits\_dr}, \lean{hits\_ls}, \lean{hits\_rs}, \lean{hits\_ds}.)
+For the proof, compare the definitions with Definition~\ref{def:sub},
+then apply Theorem~\ref{thm:sub} with the hits of $m$: the white reset
+of $\str{0}$ by $b$ has $|H(b)| + 4^k$ hits (it is $b$ on the upper hats
+when both bottom hats are white, and always wins when both are black),
+so does the black reset, the double reset has $4|H(b)|$, and
+$\str{0010}$, $\str{0100}$, $\str{01002120}$ have $5$, $5$ and $22$.
 
 \subsection{The Carter strategies}
 
@@ -390,7 +406,10 @@ win rate above $7/20$; (ii) for every $h \ge 1$ the best number of hits
 on $h$ hats is $\lfloor 7\cdot 4^h/20\rfloor$.
 \end{corollary}
 
-(Lean: \lean{conjecture\_iff}.) That (i) implies (ii) is a remark of
+(Lean: \lean{conjecture\_iff}.) By Corollary~\ref{cor:carter} the best
+number of hits on $h$ hats is at least $\lfloor 7\cdot 4^h/20\rfloor$,
+and a number of hits is at most $7\cdot 4^h/20$ exactly when it is at
+most that integer part. That (i) implies (ii) is a remark of
 Yeroshkin reported in \cite{VW20}. Statement (i) is the conjecture
 $V_2 = 7/20$ for plans in which both players use the same strategy.
 
@@ -401,6 +420,7 @@ $B_3 = 22$, $B_4 = 89$: at most $1$, $6$ and $25$ for one, two and three
 hats added.
 \end{corollary}
 
+By Theorem~\ref{thm:sub} the gain of $m$ is $|H(m)| - 4^k$.
 (Lean: \lean{hits\_sub\_le}; $B_2$ and $B_3$ are proved by the kernel,
 $B_4 = 89$ by a certified search run as a compiled program; $B_5 = 358$
 is the answer of solvers and of the enumeration of
@@ -440,7 +460,7 @@ supremum of the values. In \cite{BFG} four strategies $S_1,\ldots,S_4$
 are given, all of value $7/20$ at $p = 1/2$; \cite{BCCZW} adds a fifth,
 $S_5$, better than these for $p < 0.312$.
 
-\begin{proposition}[Exchange of the colors]\label{prop:dual}
+\begin{proposition}[Exchange of the colors, \cite{BFG}]\label{prop:dual}
 For every strategy $s$ and every $p$,
 $\mathrm{val}_{1-p}(\bar s) = \mathrm{val}_p(s) + 1 - 2p$. Hence
 $V_2(1-p) = V_2(p) + 1 - 2p$.
@@ -453,9 +473,10 @@ both point at a white hat with probability $1 - 2p + \mathrm{val}_p(s)$,
 and exchanging the colors turns this event into a win.
 \end{proof}
 
-(Lean: \lean{val\_dual}.) In \cite{BFG} the strategies $S_1$ and $S_3$,
-which give the bounds for $p \le 1/2$ and $p \ge 1/2$, are stated
-separately; they are dual to each other.
+(Lean: \lean{val\_dual}.) This is the lemma on dual strategies of
+\cite{BFG}, where it is also noted that $S_3$ is the dual of $S_1$; we
+state it because it is used below and is among the statements checked
+in Lean.
 
 The substitution has a formula for every $p$. For a strategy $m$ on
 $k+1$ hats let $A_{cc'}$ be the probability, over the $k$ upper hats of
@@ -473,8 +494,8 @@ For $s$ on $h \ge 1$ hats and $m$ on $k+1$ hats,
 \end{theorem}
 
 (Lean: \lean{val\_sub}; proof in Appendix~\ref{app:valsub}.) The last term vanishes at $p = 1/2$, where the
-formula is Theorem~\ref{thm:sub}. For $p < 1/2$ it is a loss unless
-$a = 1$: a player should not leave the lowest hats on seeing them all
+formula is Theorem~\ref{thm:sub}. For $p < 1/2$ and $h \ge 2$ it is a
+loss unless $a = 1$: a player should not leave the lowest hats on seeing them all
 black. The resets of \cite{BFG} and \cite{BCCZW} leave on both colors.
 
 \begin{theorem}[White resets]\label{thm:white}
@@ -500,10 +521,12 @@ Wagon's notes \cite{Wa14}, where Roche gives it with the value $22/63$;
 what is new here is its value for $p \ne 1/2$ and the comparison that
 follows. At $p = 1/2$ the bound is $22/63$,
 below $7/20$. Table~\ref{tab:bias} compares it with the best of
-$S_1,\ldots,S_5$; it is larger at every $p = i/20$ for $1 \le i \le 8$
-and, by Proposition~\ref{prop:dual} and the mirror strategy, for
-$12 \le i \le 19$. (The comparison is by exact rational arithmetic in a
-program, \texttt{biased.py} in the repository.)
+$S_1,\ldots,S_5$ and of their duals; it is larger at every $p = i/20$
+for $1 \le i \le 8$ and, by Proposition~\ref{prop:dual} and the mirror
+strategy, for $12 \le i \le 19$. (The comparison is by exact rational
+arithmetic in a program, \texttt{biased.py} in the repository, with the
+four win rates displayed in \cite{BFG} and the bound $U_3(p)$ that
+\cite{BCCZW} proves for $S_5$ when $p < 0.312$.)
 
 \begin{table}[ht]
 \centering
@@ -583,7 +606,7 @@ $1$ for $T \ge 2$.
 \lean{limitN\_eq}; complete proof in Appendix~\ref{app:reset}.) For $n = 2$, $R = 4$ and the limit is
 $(W_S-1)/(4^T-4)$: the reset is the double reset of
 Section~\ref{sec:two}, and the limit is $7/20$ for $S = \C_T$ with $T$
-odd (Lean: \lean{tendsto\_rate\_drChain\_carterOdd}). The substitution
+odd, $T \ge 3$ (Lean: \lean{tendsto\_rate\_drChain\_carterOdd}). The substitution
 of Theorem~\ref{thm:sub} also makes sense for three players, with
 $8^k(W_S-1)+W_M$ wins for $M$ on $k+1$ hats (Lean: \lean{wins3\_sub});
 for three players the reset does better.
@@ -594,7 +617,7 @@ Theorem~\ref{thm:reset} says where to look. For three players, the best
 table known on five hats has $9120$ wins out of $32768$ \cite{BFG}; we
 found one with the same score. Reset by one hat, it gives a table on six
 hats with $73050$ wins, and a table on six hats improves the bound of
-\cite{BFG} as soon as it has $73117$ wins. A simulated annealing on
+\cite{BFG} as soon as it has $73118$ wins. A simulated annealing on
 symmetric tables that starts from the first of these, and changes one
 entry at a time, passes that number in a few minutes, whereas the same
 search from a random table stopped at $71819$ in our runs. We repeated this from
@@ -608,14 +631,16 @@ $V_5 \ge 1981/9602 = 0.206311\ldots$
 \end{theorem}
 
 (Lean: \lean{tendsto\_six}, \lean{tendsto\_four4},
-\lean{tendsto\_five3}.) The proof is a
+\lean{tendsto\_five3}; the first rests on a separate statement of
+Theorem~\ref{thm:reset} for three players, \lean{wins3\_reset} and
+\lean{tendsto\_rate3}.) The proof is a
 symmetric table on six hats with $73226$ wins for three players, a
 symmetric table on four hats with $15192$ wins for four players, a
 symmetric table on three hats with $5944$ wins for five players, and
 Theorem~\ref{thm:reset}. The three tables are in the Lean sources, and the
 kernel counts their wins. Table~\ref{tab:players} lists all the tables;
-those on seven and eight hats, too large for the kernel as we encoded
-them, are counted by two programs written independently.
+those that are too large for the kernel as we encoded them are counted
+by two programs written independently.
 
 \begin{table}[ht]
 \centering
@@ -669,6 +694,66 @@ each hat added brings a little more; nothing indicates that these bounds
 are close to $V_3$ and $V_4$. For two players the same search, started
 from $\C_7$ and $\C_8$, finds nothing better than the Carter strategies.
 
+\subsection{A wider family: tables with ``up''}\label{sec:up}
+
+The statements of this subsection are results of programs; the formula
+for the value is given with a sketch of proof only, and is not in Lean.
+
+In a reset, the rule that sends a player to the hats above is fixed in
+advance. Let instead an entry of a table on $T$ hats be a position or
+the symbol \emph{up}: a player who reads ``up'' forgets the $T$ lowest
+hats of all the stacks and plays the same table on the block above, and
+so on. Each player decides alone. A table reset by itself again and
+again is the case where ``up'' stands exactly where the reset says.
+
+The win rate $v$ of such a table on infinite stacks follows from counts
+over the $2^{nT}$ ways to choose the lowest hats. For three players: a
+player who goes up alone points at a black hat with probability $1/2$,
+whatever the others do, since the choice does not depend on the player's
+own hats; two players who go up while the third stays point at black
+hats together with a probability $d$ that depends on the pair only and
+obeys an equation of the same kind. Let $A$ count the ways in which
+nobody goes up and all win, $B$ those in which one player goes up and
+the two others point at black hats, $C$ those in which two go up and the
+third points at a black hat, $R$ those in which all go up; and
+$A'$, $B'$, $R'$ the same for two given players, the third being
+ignored. For a symmetric table,
+\[
+  d = \frac{A' + B'/2}{8^T - R'} , \qquad
+  v = \frac{A + B/2 + C\,d}{8^T - R} .
+\]
+For a table that is not symmetric there is one $d$ and one $C$ for each
+pair. With more players there is one such number for each number of
+players who go up together.
+
+A search over tables with ``up'', started from random tables or from the
+tables of Table~\ref{tab:players} with the ``up'' of the reset, improves the limit
+of the resets a little at every size (Table~\ref{tab:up}). The values
+were recounted with exact fractions by a second program. On eight hats
+this gives $V_3 \ge 0.279620$, the best bound that we know of; for two
+players the best value over all the $65536$ tables with ``up'' on three
+hats is exactly $7/20$, and searches on four and five hats do not pass
+it.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+players & hats & reset by itself & best found with ``up'' \\
+\midrule
+3 & 4 & 0.278052 & 0.278219 \\
+3 & 5 & 0.279125 & 0.279306 \\
+3 & 6 & 0.279538 & 0.279561 \\
+3 & 7 & 0.279603 & 0.279615 \\
+3 & 8 & 0.279612 & 0.279621 \\
+4 & 3 & 0.234873 & 0.234885 \\
+5 & 3 & 0.206311 & 0.206321 \\
+\bottomrule
+\end{tabular}
+\caption{Tables with ``up'': values on infinite stacks (programs).}
+\label{tab:up}
+\end{table}
+
 \section{Remarks on upper bounds}\label{sec:upper}
 
 The upper bounds on $V_2$ of \cite{BFG} and \cite{Ya26} come from a
@@ -684,7 +769,10 @@ For any two strategies $a$, $b$ on $d+1$ hats, used by Alice and Bob,
 the number of hits is at most $2^d + 2^{d+1}(2^{d+1}-2)\,H_d$.
 \end{proposition}
 
-(Lean: \lean{hitsTwo\_le\_hintWins}; proof in Appendix~\ref{app:hint}.) The values of an affine function at
+(Lean: \lean{hitsTwo\_le\_hintWins}, which bounds the hits by the wins
+of one plan of the hint game, and \lean{hitsTwo\_le\_of\_hint\_le}, with
+a bound on those wins as a hypothesis, $H_d$ not being defined in Lean;
+proof in Appendix~\ref{app:hint}.) The values of an affine function at
 the points $0, e_1, \ldots, e_d$ run over the stacks of $d+1$ hats that
 are not of a single color, once each. With $\C_{d+1}$ for both players
 the inequality is an equality for $d = 1,\ldots,4$, and the best values
@@ -713,15 +801,16 @@ number of equations given up is at least $2^d/20 - o(2^d)$.
 
 The statements of this section are results of programs. An exhaustive
 search gives the best scores $1$, $5$, $22$, $89$ on one to four hats
-(the last two are also certified in Lean), and $358$ on five hats by
+(in Lean: the first three by the kernel, the fourth by a certified
+search run as a compiled program), and $358$ on five hats by
 three programs and by Proposition~\ref{prop:hint}. Up to equivalence and
 to the values on the all-white and all-black stacks, the best strategies
 form $2$, $1$, $10$ and $27$ classes on two to five hats. On four hats,
 six classes are substitutions of smaller best strategies and four are
 not; these four are one strategy up to the exchange of the colors and two
-free choices. On five hats the $27$ classes are the two strategies of
-Section~\ref{sec:two}, each with two stacks on which three choices are
-equally good. On six hats, $2392$ runs of simulated annealing found
+free choices. On five hats the $27$ classes are three strategies, each with two
+stacks on which three choices are equally good: $\C_5$, the twisted
+double shift of $\C_3$, and the latter with the colors exchanged. On six hats, $2392$ runs of simulated annealing found
 $1971$ different strategies with $1433 = |H(\C_6)|$ hits and none with
 more; each of them is, after free choices, the substitution of a best
 strategy on three hats into a best strategy on four hats.
@@ -781,6 +870,7 @@ SHA-256 sums are as follows.
 6 players, 4 hats & \texttt{1d073e3440e1c894} \\
 4 players, 3 hats & \texttt{32a068d81a5a9c99} &
 7 players, 4 hats & \texttt{9f1883646a4b1104} \\
+4 players, 5 hats & \texttt{11e77dc44a996c78} & & \\
 \end{tabular}
 \end{center}
 The search programs, the plain scorers used for the recounts, and a
@@ -794,10 +884,12 @@ Theorem~\ref{thm:white}?
 \end{question}
 
 \begin{question}
-For three players and more, is there a rule to leave the lowest hats
-that does better than the reset of Theorem~\ref{thm:reset}, with tables
-made for it? Do the bounds of Table~\ref{tab:players} keep growing with
-the number of hats, and toward what?
+For three players and more, the tables with ``up'' of
+Section~\ref{sec:up} do a little better than the reset of
+Theorem~\ref{thm:reset}. Is there a rule that does much better, for
+instance with several tables used in turn? Do the bounds of
+Tables~\ref{tab:players} and~\ref{tab:up} keep growing with the number
+of hats, and toward what?
 \end{question}
 
 \begin{question}
@@ -961,9 +1053,10 @@ position that Bob chooses on seeing the all-black stack: $2^d$ stacks.
 
 \section*{Declaration on the use of AI tools}
 
-The operations (resets and shifts), their formulas and the Carter
-strategy for every number of hats are from blog posts that the author
-wrote alone in 2020 \cite{R20}. The present work was done in November 2026 by the
+The material of this paper that comes from the blog posts of 2020
+\cite{R20} (the resets and shifts as operations, their formulas, the
+family $\C_h$) was written by the author alone; what it owes to earlier
+work is said in the introduction. The present work was done in November 2026 by the
 author in collaboration with Claude, an AI system made by Anthropic. The
 collaboration covered the mathematics (the substitution theorem and its
 consequences, the bounds for three players and more and for biased

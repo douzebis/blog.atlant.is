@@ -1112,7 +1112,7 @@ The substitution of [Theorem 6](#theorem-6) also makes sense for three players, 
 
 #### Three and four players
 
-The formula tells where to look. A table on six hats made of the best table on five hats (9,120 wins out of 32,768, the score of [BFGKRTVY], found again by our search) and one more hat has 73,050 wins; and a table on six hats gives a better limit than theirs as soon as it has 73,117. A search that starts from the first of these tables, and changes one entry at a time, passes that number in a few minutes. The same was done from six to seven hats and from seven to eight, and for four players from random tables on four hats.
+The formula tells where to look. A table on six hats made of the best table on five hats (9,120 wins out of 32,768, the score of [BFGKRTVY], found again by our search) and one more hat has 73,050 wins; and a table on six hats gives a better limit than theirs as soon as it has 73,118. A search that starts from the first of these tables, and changes one entry at a time, passes that number in a few minutes. The same was done from six to seven hats and from seven to eight, and for four players from random tables on four hats.
 
 **Theorem 8 (three and four players).** Write $V_n$ for the best win rate of $n$ players. Then
 
@@ -1138,7 +1138,7 @@ Two remarks. For three players each hat added brings a little more, less and les
 
 Back to two players, with hats that are black with probability $p$, and $q = 1 - p$. The *value* of a strategy is the probability that both players point at a black hat, and $V(p)$ the best value. [BFGKRTVY] give four strategies that are worth $\frac{7}{20}$ at $p = \frac12$ and differ elsewhere; [BCCZW] add a fifth, better for $p < 0.312$.
 
-**Proposition 18 (the exchange of the colors).** The dual of a proper strategy, at the probability $1 - p$, has the value of the strategy at $p$, plus $1 - 2p$. So $V(1 - p) = V(p) + 1 - 2p$: the loss $p - V(p)$ is the same at $p$ and at $1 - p$.
+**Proposition 18 (the exchange of the colors; the lemma on dual strategies of [BFGKRTVY]).** The dual of a proper strategy, at the probability $1 - p$, has the value of the strategy at $p$, plus $1 - 2p$. So $V(1 - p) = V(p) + 1 - 2p$: the loss $p - V(p)$ is the same at $p$ and at $1 - p$.
 
 *Proof.* A player points at a black hat with probability $p$, whatever the strategy, since the choice does not depend on the player's own hats. So both point at a white hat with probability $1 - 2p + x$, where $x$ is the value. Exchanging the colors turns white hats pointed at into black ones. (Lean: `val_dual`.)
 

@@ -52,7 +52,7 @@ How it was found: the table on five hats with 9,120 wins
 (`t5-9120.txt`, our own, found by annealing on 2026-11-27) reset by one
 hat gives 73,050 wins on six hats (`t6-73050.txt`). Annealing from
 that table, 40 minutes on one core, eight runs: 73,183 (twice), 73,198
-(twice), 73,221 (twice), 73,224 (twice). A table needs 73,117 wins on
+(twice), 73,221 (twice), 73,224 (twice). A table needs 73,118 wins on
 six hats to pass the bound of the paper.
 
 Earlier searches on six hats that started from random tables, or from

@@ -16,7 +16,7 @@ Roche, Tiefenbruck, Van Alten and Yeroshkin (`four3_gt`).
 
 So the best win rate for four players is at least `885 / 3768`, with
 nothing left to a program.  (A table on four hats gives more,
-`15191 / 64120`, but its `65536` placements are counted by programs.)
+`15191 / 64120`: `Hats/Four4.lean`, also counted by the kernel.)
 -/
 
 namespace Hats

@@ -18,6 +18,7 @@ pkgs.runCommand "hats-arxiv"
     paper = ./paper.tex;
     three = ../../research/hats/players/results;
     four = ../../research/hats/players4/results;
+    many = ../../research/hats/playersn/results;
   }
   ''
     export HOME=$TMPDIR
@@ -42,5 +43,9 @@ pkgs.runCommand "hats-arxiv"
     cp $three/t8-4690902.txt anc/three-players-8-hats-4690902.txt
     cp $four/t3-886.txt anc/four-players-3-hats-886.txt
     cp $four/t4-15192.txt anc/four-players-4-hats-15192.txt
+    cp $four/t5-246459.txt anc/four-players-5-hats-246459.txt
+    cp $many/n5-t3-5944.txt anc/five-players-3-hats-5944.txt
+    cp $many/n6-t4-2989107.txt anc/six-players-4-hats-2989107.txt
+    cp $many/n7-t4-43932428.txt anc/seven-players-4-hats-43932428.txt
     tar czf $out/arxiv-source.tar.gz .
   ''

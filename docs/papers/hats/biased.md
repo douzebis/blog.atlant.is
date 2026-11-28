@@ -16,7 +16,7 @@ their lower bound on `V(p)` is S1 for p <= 1/2 and S3 for p >= 1/2.
 arXiv:2508.01737 (2025): a strategy on blocks of five hats, with a bound
 U3 said to improve the earlier ones for 0 < p < 0.312. The formula of U3
 used here comes from a summary of that paper made by a program, not from
-the original: to be read before any claim.
+the original: read in the source on 2026-11-28: the formula of `biased.py` is that of the theorem defining U_3(p).
 
 ## Ours (2026-11-28)
 

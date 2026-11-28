@@ -170,9 +170,11 @@ open Hats
 #print axioms val_lr
 #print axioms val_c3
 #print axioms tendsto_whiteChain
+#print axioms val_whiteChain
 #print axioms val_dual
 #print axioms val_sub
 #print axioms carterOdd_words
+#print axioms carter_words
 #print axioms carterEven_words
 #print axioms carter_cut
 #print axioms hits_sr

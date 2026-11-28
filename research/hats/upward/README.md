@@ -15,4 +15,8 @@ file has the equations.
 For any number of players, with symmetric tables:
 `../playersn/manyup.c`, and the exact evaluator `../playersn/upvalue.py`.
 
+`upexact.py` (needs numpy) recounts a table of `up.c` with exact
+fractions, independently. `results/`: the best tables found on 4 to 8
+hats, named by their values.
+
 State and results: `docs/papers/hats/tracks.md`, track 13.
