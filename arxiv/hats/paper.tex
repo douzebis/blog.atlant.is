@@ -696,8 +696,10 @@ from $\C_7$ and $\C_8$, finds nothing better than the Carter strategies.
 
 \subsection{A wider family: tables with ``up''}\label{sec:up}
 
-The statements of this subsection are results of programs; the formula
-for the value is given with a sketch of proof only, and is not in Lean.
+The equations for the value are proved in Lean, for any number of
+players and tables that need not be symmetric; the values of particular
+tables, which need counts over all the ways to choose the lowest hats,
+are results of programs.
 
 In a reset, the rule that sends a player to the hats above is fixed in
 advance. Let instead an entry of a table on $T$ hats be a position or
@@ -725,6 +727,37 @@ ignored. For a symmetric table,
 For a table that is not symmetric there is one $d$ and one $C$ for each
 pair. With more players there is one such number for each number of
 players who go up together.
+
+In general, for a set $S$ of players let $q(S)$ be the probability that
+all the players of $S$ point at a black hat, the others being ignored;
+$q(\emptyset) = 1$ and the win rate is $q$ of the set of all players.
+For a way $\ell$ to choose the $T$ lowest hats of everybody, let
+$S_\ell$ be the players of $S$ who go up and $w_S(\ell)$ be $1$ if the
+players of $S$ who stay all point at black hats, and $0$ otherwise.
+
+\begin{theorem}\label{thm:up}
+Play a table with ``up'' on $j$ blocks of $T \ge 1$ hats, a player who
+would go up from the top block pointing at the bottom hat of that block.
+This is a blind plan on $jT$ hats. If $h_j(S)$ is the number of
+placements for which the players of $S$ all point at black hats, then
+\[
+  h_{j+1}(S) \;=\; \sum_{\ell} w_S(\ell)\, h_j(S_\ell) .
+\]
+If no nonempty set of players goes up together for every $\ell$, and
+numbers $q(S)$ with $q(\emptyset) = 1$ satisfy
+$2^{nT} q(S) = \sum_\ell w_S(\ell)\, q(S_\ell)$ for every $S$, then
+$h_j(S)/2^{njT}$ tends to $q(S)$ for every $S$.
+\end{theorem}
+
+(Lean: \lean{upN\_proper}, \lean{upN\_blind}, \lean{winsS\_up},
+\lean{tendsto\_rateS}.) For the count, sort the placements by the lowest
+block $\ell$: the players who stay point in the lowest block, and those
+who go up play the same plan on the $j$ blocks above, which they read
+without their own hats. For the limit, induct on the size of $S$: the
+difference between the rate and $q(S)$ is multiplied at each step by
+the share of the $\ell$ for which all of $S$ goes up, which is less than
+$1$, up to terms for smaller sets, which tend to $0$. The equations for
+$d$ and $v$ above are the cases of two and three players.
 
 A search over tables with ``up'', started from random tables or from the
 tables of Table~\ref{tab:players} with the ``up'' of the reset, improves the limit
@@ -855,6 +888,7 @@ Theorem~\ref{thm:reset} & \lean{winsN\_reset}, \lean{resetCard\_add},
   \lean{tendsto\_rateN}, \lean{limitN\_eq} \\
 Theorem~\ref{thm:bounds} & \lean{tendsto\_six}, \lean{tendsto\_four4},
   \lean{tendsto\_five3} \\
+Theorem~\ref{thm:up} & \lean{winsS\_up}, \lean{tendsto\_rateS} \\
 Proposition~\ref{prop:hint} & \lean{hitsTwo\_le\_hintWins} \\
 \bottomrule
 \end{tabular}

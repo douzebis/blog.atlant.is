@@ -21,6 +21,7 @@ import Hats.PlayersLimit
 import Hats.Biased
 import Hats.BiasedSub
 import Hats.Five
+import Hats.Up
 import Hats.Loose
 import Hats.Renamed
 import Hats.SchemeRate
@@ -191,4 +192,8 @@ open Hats
 #print axioms tendsto_four3
 #print axioms tendsto_four4
 #print axioms tendsto_five3
+#print axioms upN_proper
+#print axioms upN_blind
+#print axioms winsS_up
+#print axioms tendsto_rateS
 #print axioms tendsto_six
