@@ -89,3 +89,17 @@ strategy the set of players who guess right has lower density at most
 that a player's success is independent of what the player sees, and
 martingale convergence. Use for us: none directly; it sent us back to
 the level-one formulation of Heilman and Tamuz (track 23).
+
+S. Chakraborty, N. Mande, R. Mittal, T. Molli, M. Paraashar, S. Sanyal,
+*Tight Chang's-lemma-type bounds for Boolean functions*,
+arXiv:2012.02335 (source read in part, 2026-11-28): bounds on the sum
+of the absolute values of the level-one coefficients; the tight
+examples are built from addressing functions (some bits choose which
+other bit to read), composed with AND and bent functions. F. Chang,
+Z. Li, G. Wang, M. Wang, *Fourier level inequalities on the discrete
+cube via complex hypercontractivity and Riesz transforms*,
+arXiv:2611.08289 (abstract only): for increasing functions, level-one
+correlations are sums of products of influences, with sharp inequalities
+(after Eldan, Talagrand). Neither is about the hat game. Use for us:
+track 24.
+
