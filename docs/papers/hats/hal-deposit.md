@@ -13,10 +13,15 @@ versions are added next to it (v2, v3), and all remain readable.
 
 ## File
 
-`result-hats/paper.pdf`, built by `nix-build arxiv/hats -o result-hats`
-(the same file as <https://douzebis.github.io/blog.atlant.is/papers/hats-draft.pdf>).
-Before the deposit: decide the date line (it says "draft"), and name in
-the paper the commit of the repository that the Lean names refer to.
+The version to deposit is the one of the tag `hats-paper-v1` of the
+repository (commit 283be0d, 2026-11-28): 18 pages, 469,572 bytes,
+SHA-256 `d820b75575ca087c4c196cc7593b5bd4df23acaba96e52555dfd79da1a48d427`.
+It is built by `nix-build arxiv/hats -o result-hats`
+(`result-hats/paper.pdf`) and served at
+<https://douzebis.github.io/blog.atlant.is/papers/hats-draft.pdf>; check
+the size or the checksum of the file downloaded before the deposit. The
+sources for arXiv, with the tables as ancillary files, are
+`result-hats/arxiv-source.tar.gz`.
 
 ## Fields
 
