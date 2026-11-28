@@ -41,6 +41,7 @@ import Hats.Biased
 import Hats.BiasedSub
 import Hats.Five
 import Hats.Up
+import Hats.BestAnswer
 import Hats.Loose
 import Hats.Renamed
 import Hats.SchemeRate

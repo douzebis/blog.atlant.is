@@ -8,7 +8,8 @@ SPDX-License-Identifier: MIT
 
 Written 2026-11-28. A proof on paper, checked by programs on 1 to 9 hats
 (`research/hats/` scratch programs; the recursion formulas on random
-strategies). Not yet in Lean. Track 26 of `tracks.md`.
+strategies). In Lean: `carter_best_answer`,
+`formal/hats/Hats/BestAnswer.lean`. Track 26 of `tracks.md`.
 
 ## Statement
 

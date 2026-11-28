@@ -400,6 +400,31 @@ at an even position, point at it; at an odd position, point at the hat
 just above it if that hat exists and is black; in every other case point
 at the bottom hat.
 
+The Carter strategies are at least local optima, on every number of
+hats. For a strategy $s$, a stack $t$ and a position $j$, let
+$G_s(t,j)$ be the number of stacks $u$ such that $t$ is black at $s(u)$
+and $u$ is black at $j$: the number of hits when the partner plays $s$
+and the player who sees $t$ points at $j$.
+
+\begin{proposition}\label{prop:best}
+For every $h \ge 1$, every stack $t$ and every position $j$,
+\[
+  G_{\C_h}(t, j) \;\le\; G_{\C_h}\bigl(t, \C_h(t)\bigr) .
+\]
+Hence no change of $\C_h$ on one stack, by one player or by both, gains
+a hit.
+\end{proposition}
+
+(Lean: \lean{carter\_best\_answer}; proof in
+Appendix~\ref{app:best}.) The count $G_s(t,j)$ is a sum over the black
+hats of $t$, and a shift multiplies it by a constant and adds the same
+number for all the old positions; an induction then carries one more
+fact, that on a stack that is not of a single color the answer of
+$\C_h$ wins for more than half of the stacks for which the partner
+points at a black hat. A strategy that is a best answer to itself need
+not be best: this is a necessary condition for the conjecture, not a
+step of a proof.
+
 \begin{corollary}\label{cor:conj}
 The following are equivalent: (i) no strategy on any number of hats has a
 win rate above $7/20$; (ii) for every $h \ge 1$ the best number of hits
@@ -877,6 +902,7 @@ Proposition~\ref{prop:instances} & \lean{lr\_eq\_sub}, \lean{rr\_eq\_sub},
   \lean{dr\_eq\_sub}, \lean{ls\_eq\_sub}, \lean{rs\_eq\_sub},
   \lean{ds\_eq\_sub} \\
 Corollary~\ref{cor:carter} & \lean{hits\_carter}, \lean{carter\_words} \\
+Proposition~\ref{prop:best} & \lean{carter\_best\_answer} \\
 Corollary~\ref{cor:conj} & \lean{conjecture\_iff} \\
 Corollary~\ref{cor:gain} & \lean{hits\_sub\_le} \\
 Proposition~\ref{prop:twisted} & \lean{hits\_tds},
@@ -976,6 +1002,59 @@ $|H(\C_1)| = 1$, induction gives $20|H(\C_h)| = 7\cdot 4^h - 8$ for odd
 $h$, and then $20|H(\C_h)| = 7\cdot 4^h - 12$ for even $h$. Since
 $7\cdot 4^h$ is congruent to $8$ modulo $20$ for odd $h$ and to $12$ for
 even $h \ge 2$, these are the integer parts of $7\cdot 4^h/20$.
+
+\subsection{Proposition~\ref{prop:best}}\label{app:best}
+
+Let $A_s(t)$ be the number of stacks $u$ such that $t$ is black at
+$s(u)$. For a strategy $s$ on $n$ hats and a stack $t$ on more hats,
+write $\ell$ for the $n$ lowest hats of $t$, $[i]$ for $1$ if hat $i$
+of $t$ is black and $0$ otherwise, and $b$, $w$ for $1$ if $\ell$ is
+black at the position that $s$ gives to the all-black stack, to the
+all-white stack. Sorting the stacks $u$ by their $n$ lowest hats, of
+which only the all-black and the all-white ones are treated differently
+by a shift, one finds for the black shift $s'$ of $s$ and $j < n$
+\[
+  G_{s'}(t,j) = 2G_s(\ell,j) - b + [n], \qquad G_{s'}(t,n) = A_s(\ell),
+\]
+and for the double shift $s''$ of $s$ and $j < n$
+\begin{align*}
+  G_{s''}(t,j) &= 4G_s(\ell,j) - 2b + 2[n], \\
+  G_{s''}(t,n) &= 2A_s(\ell) - w + [n+1], \\
+  G_{s''}(t,n+1) &= 2A_s(\ell) - b - 2w + [n] + 2[n+1], \\
+  A_{s''}(t) &= 4A_s(\ell) - 2b - 2w + 2[n] + 2[n+1].
+\end{align*}
+For $s = \C_h$ with $h$ odd, both special stacks are sent to the bottom
+hat, so $b = w = [0]$. We prove for odd $h$, by induction, the
+proposition together with the \emph{margin}:
+$2G(t, \C_h(t)) - A(t) \ge 1$ for every $t$ that is not of a single
+color. For $h = 1$ there is nothing to prove. From $h$ to $h+2$, with
+$g = G(\ell, \C_h(\ell))$ and $N = 2^h$:
+
+\emph{$\ell$ not of a single color.} The answer is $\C_h(\ell)$. Among
+$j < h$ all the counts move by the same number. Against the two new
+hats, $4g - 2b + 2[h]$ is at least $2A - w + [h+1]$ and
+$2A - b - 2w + [h] + 2[h+1]$, because $4g - 2A \ge 2$ by the margin and
+the differences asked are at most $2$. The new margin is
+$4(2g - A) + 2[h] - 2[h+1] \ge 2$.
+
+\emph{$\ell$ all black.} Then $A = N$, $G(\ell,j) = N/2$, $b = w = 1$,
+and the counts are $2N - 2 + 2[h]$ for $j < h$, $2N - 1 + [h+1]$ at hat
+$h$ and $2N - 3 + [h] + 2[h+1]$ at hat $h+1$. If hat $h$ is white the
+answer is $h$, and its count is the largest; if it is black the answer
+is the bottom hat, with $2N$, the largest. The margin is $2$ when $t$ is
+not all black.
+
+\emph{$\ell$ all white.} Then $A = 0$, $G = 0$, $b = w = 0$, and the
+counts are $2[h]$, $[h+1]$ and $[h] + 2[h+1]$. If hat $h+1$ is black the
+answer is $h+1$, the largest; otherwise it is the bottom hat, with
+$2[h]$, the largest. The margin is $2$ when $t$ is not all white.
+
+For an even number of hats, $\C_{h+1}$ is the black shift of $\C_h$ with
+$h$ odd. If $\ell$ is not of a single color, $2g - b + [h] \ge A$ by the
+margin. If $\ell$ is all black, the counts are $N - 1 + [h]$ for $j < h$
+and $N$ at hat $h$: the answer is $h$ when hat $h$ is white, and the
+bottom hat, with $N$, when it is black. If $\ell$ is all white, the
+counts are $[h]$ and $0$, and the answer is the bottom hat.
 
 \subsection{Proposition~\ref{prop:twisted}}\label{app:twisted}
 
