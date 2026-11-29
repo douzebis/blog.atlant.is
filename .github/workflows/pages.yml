@@ -55,6 +55,8 @@ jobs:
           nix-build arxiv/rosary-onyx -o rosary2 2>&1 | tee /tmp/rosary2-build.log
           cp rosary1/paper.pdf public/papers/rosary-reluctant.pdf
           cp rosary2/paper.pdf public/papers/rosary-onyx.pdf
+          cp rosary1/arxiv-source.tar.gz public/papers/rosary-reluctant-arxiv-source.tar.gz
+          cp rosary2/arxiv-source.tar.gz public/papers/rosary-onyx-arxiv-source.tar.gz
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
