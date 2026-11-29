@@ -15,4 +15,7 @@ import RosaryReal.BestApprox
 import RosaryReal.Lemma9Three
 import RosaryReal.Depth
 import RosaryReal.Theorem5b
+import RosaryReal.Explicit
+import RosaryReal.General
+import RosaryReal.Far
 import RosaryReal.Audit

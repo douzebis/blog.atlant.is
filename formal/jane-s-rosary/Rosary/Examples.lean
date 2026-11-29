@@ -76,6 +76,17 @@ example : (List.range 14).map rho
 
 example : rho 5 = 4 ∧ rho 12 = 26 := by decide
 
+/-- The first ten beads of the reluctant recitation, as in the abstract of
+the paper: 1, 2, 3, 5, 8, 4, 6, 9, 14, 7. -/
+theorem rho_first_ten : (List.range 10).map rho = [1, 2, 3, 5, 8, 4, 6, 9, 14, 7] := by
+  decide
+
+/-- The first thirty beads of the reluctant recitation. -/
+theorem rho_first_thirty : (List.range 30).map rho
+    = [1, 2, 3, 5, 8, 4, 6, 9, 14, 7, 11, 17, 26, 13, 20, 10, 15, 23, 35, 53,
+       80, 40, 60, 30, 45, 22, 33, 16, 24, 12] := by
+  decide
+
 /-! ## Sections 9 and 10: the onyx rosary -/
 
 /-- The onyxes 1, 2, 3, 4 are the beads 1, 4, 7, 10. -/

@@ -48,7 +48,7 @@ error if one fails.
 | Foraging sequence, first values | `check_onyx.py` | same | 24 values |
 | The four listings printed in the paper | `check_paper_code.py` | `python check_paper_code.py` | see the program |
 | Numerical table; Conjectures A, B; Question C | `walk.c` | as above | 2^27 moves; kept in `results/walk-27.log` |
-| Conjecture D, Question E (observations) | `height_statistics.py` | `python height_statistics.py` | prints the numbers quoted |
+| Conjecture D, Question E (observations) | `height_statistics.py` | `python height_statistics.py` | prints the numbers quoted in the second paper (`arxiv/rosary-onyx`); the page still has the values of the earlier version of the program |
 
 Not checked by computation: Theorems 3, 4 and 6 and Corollaries 2 and 3 as
 such (they are statements about all beads; the programs check instances

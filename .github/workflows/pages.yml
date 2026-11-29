@@ -47,6 +47,14 @@ jobs:
           chmod -R u+w public
           mkdir -p public/papers
           cp hats-paper/paper.pdf public/papers/hats-draft.pdf
+      # The two papers on the rosary (arxiv/rosary-reluctant,
+      # arxiv/rosary-onyx), in the same way.
+      - name: Add the two papers on the rosary
+        run: |
+          nix-build arxiv/rosary-reluctant -o rosary1 2>&1 | tee /tmp/rosary1-build.log
+          nix-build arxiv/rosary-onyx -o rosary2 2>&1 | tee /tmp/rosary2-build.log
+          cp rosary1/paper.pdf public/papers/rosary-reluctant.pdf
+          cp rosary2/paper.pdf public/papers/rosary-onyx.pdf
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

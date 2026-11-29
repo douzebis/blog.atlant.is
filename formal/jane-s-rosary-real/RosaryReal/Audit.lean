@@ -9,6 +9,9 @@ import RosaryReal.Theorem6
 import RosaryReal.ThreeDistance
 import RosaryReal.Lemma9Three
 import RosaryReal.Theorem5b
+import RosaryReal.Explicit
+import RosaryReal.General
+import RosaryReal.Far
 
 /-!
 # What the proofs rest on
@@ -41,3 +44,13 @@ open Rosary
 #print axioms depth_sublinear
 #print axioms theorem5_part2
 #print axioms theorem5_part3
+#print axioms arc_lower_strict
+#print axioms theorem6_explicit
+#print axioms theorem6_explicit_exponent
+#print axioms exponent_of_rhin
+#print axioms theorem6_rhin
+#print axioms Recitation.below_told
+#print axioms theorem3_general
+#print axioms rho_recitation
+#print axioms theorem3_from_general
+#print axioms ups_of_not_far

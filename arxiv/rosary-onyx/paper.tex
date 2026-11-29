@@ -1,0 +1,1234 @@
+% SPDX-FileCopyrightText: 2026 Frederic Ruget <fred@atlant.is> (GitHub: @douzebis)
+%
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,amscd}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Shortest recitations on Jane's rosary, and the tree of its black beads},
+  pdfauthor={Fr\'ed\'eric Ruget},
+  pdfkeywords={integer sequences, shortest paths, powers of 3/2, 3x+1 problem, infinitely branching tree, formal proof, Lean}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\repo}{\url{https://github.com/douzebis/blog.atlant.is}}
+\newcommand{\blackmark}{\tikz[baseline=-0.6ex]\fill[black!60] (0,0) circle (0.62ex);}
+\newcommand{\whitemark}{\tikz[baseline=-0.6ex]\draw[black!55, fill=black!6, line width=0.3pt] (0,0) circle (0.62ex);}
+\newcommand{\blackbead}[1]{\underset{\textstyle\blackmark}{#1}}
+\newcommand{\whitebead}[1]{\underset{\textstyle\whitemark}{#1}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\N}{\mathbb{N}^*}
+\newcommand{\bn}{\boldsymbol{n}}
+\newcommand{\bm}{\boldsymbol{m}}
+\newcommand{\bpi}{\boldsymbol{\pi}}
+\newcommand{\upc}{{\uparrow}}
+\emergencystretch=3em
+
+\title{Shortest recitations on Jane's rosary,\\ and the tree of its black beads}
+\author{Fr\'ed\'eric Ruget\thanks{Independent researcher, France.
+\texttt{fred@atlant.is}. ORCID \texttt{0009-0007-1956-602X}. This work
+is licensed under the Creative Commons Attribution 4.0 International
+license (CC BY 4.0).}}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+From a positive integer $n$ one may move \emph{down} to
+$\lfloor n/2 \rfloor$ or \emph{up} to $\lceil 3n/2 \rceil$; this is
+the puzzle \emph{Traversing the Infinite Sidewalk} of Jane Street. Let
+$h(n)$ be the least number of moves that lead from $1$ to $n$ (sequence
+A358838 of the OEIS, where the integers are counted from $0$). We describe a shortest path to
+every $n$. If $n \not\equiv 1 \pmod 3$, its last move is a move up. If
+$n = 3k - 2$ with $k \ge 2$, its last move is a move down, from $2n$ or
+from $2n + 1$, and an explicit rule says which: write
+$2k - 1 = 3^e q$ with $3 \nmid q$; it is $2n$ when
+$2^{e+1} q \equiv 1 \pmod 3$ and $2n + 1$ otherwise. This computes
+$h(n)$ in $O(\log n)$ arithmetic operations. Recording, for each
+$n \equiv 1 \pmod 3$, the last integer of the same kind on that path
+turns these integers into a tree; we prove that every node of this tree
+has infinitely many children, so that the tree is the full infinitely
+branching tree. The main statements are checked in the Lean proof
+assistant.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 11B37 (primary); 11B83, 05C12, 05C05, 68V20
+(secondary).
+
+\noindent\textbf{Keywords:} integer sequences, shortest paths, powers of
+$3/2$, $3x+1$ problem, infinitely branching tree, formal proof, Lean.
+
+\section{Introduction}
+
+\subsection{The rosary and its heights}
+
+Jane has a rosary with infinitely many beads, numbered $1, 2, 3,
+\ldots$\ from its end. When she is done with bead $n$ she moves on,
+either \emph{up} to bead $\lceil 3n/2 \rceil$ or \emph{down} to bead
+$\lfloor n/2 \rfloor$ (there is no move down from bead $1$). This is the
+puzzle \emph{Traversing the Infinite Sidewalk} of Jane Street
+\cite{JS22}, where the squares of a sidewalk carry the labels
+$1, 1, 2, 2, 3, 3, \ldots$\ and one jumps forward or backward by the
+label of the square one stands on.
+
+A \emph{recitation} is a sequence of beads in which each bead is
+followed by the bead one move up or one move down. The \emph{height}
+$h(n)$ of bead $n$ is the least number of moves of a recitation from
+bead $1$ to bead $n$:
+\[
+  h(1), h(2), \ldots = 0, 1, 2, 5, 3, 6, 9, 4, 7, 10, 10, \ldots
+\]
+(sequence A358838 of the OEIS \cite{OEIS}, with the sidewalk's
+numbering). Bead $4$ is close to bead $1$ and yet five moves away: up
+four times, $1, 2, 3, 5, 8$, then down. Jane Street's page lists $500$
+values, points at their long runs of equal values, and asks for an
+explanation, for bounds, and for a proof that every square can be
+reached.
+
+A bead is \emph{black} if it is $\equiv 1 \pmod 3$ and \emph{white}
+otherwise. The black beads are exactly those that no move up leads to.
+
+\subsection{Results}
+
+\emph{Bounds} (Proposition~\ref{prop:height}). Every bead can be
+reached, and
+$1.709 \log_2 n - 1.71 \le h(n) \le 4 + 17.66 \log_2 n$ for $n \ge 2$.
+
+\emph{White beads} (Lemma~\ref{lem:white}). Some shortest recitation to
+a white bead $w$ ends with a move up: $h(w) = h(\lfloor 2w/3 \rfloor) + 1$.
+
+\emph{Black beads} (Theorem~\ref{thm:winner}). A black bead
+$n = 3k - 2 > 1$ can only be reached by a move down, from $2n$ or from
+$2n + 1$. Write $2k - 1 = 3^e q$ with $3 \nmid q$. Some shortest
+recitation to $n$ comes down from $2n$ if
+$2^{e+1} q \equiv 1 \pmod 3$, and from $2n + 1$ otherwise. Moreover a
+black bead $n > 1$ is never lower than its two neighbors:
+$h(n) \ge h(n - 1)$ and $h(n) \ge h(n + 1)$.
+
+Together the two rules build a shortest recitation backwards, with no
+search, and compute $h(n)$ in $O(\log n)$ arithmetic operations
+(Section~\ref{sec:algo}).
+
+\emph{The tree of black beads} (Theorem~\ref{thm:covers},
+Corollary~\ref{cor:address}). Call \emph{predecessor} of a black bead
+$b > 1$ the last black bead before $b$ on the recitation built by these
+rules. It is smaller than $b$, so the black beads form a tree with root
+$1$. Every black bead is the predecessor of infinitely many others: the
+tree is isomorphic to the tree of all finite sequences of positive
+integers.
+
+\subsection{The companion paper}
+
+The same rosary carries a walk, the \emph{reluctant recitation}: start
+at bead $1$ and move down whenever the bead below has not been visited
+(\emph{told}, in the words of the rosary). The
+companion paper \cite{R26} proves that this walk visits every bead
+exactly once. The two papers share the rosary and Lemmas~\ref{lem:moves}
+and~\ref{lem:comm} below, and can be read independently; the present one
+uses \cite{R26} once, for Corollary~\ref{cor:forage}.
+
+\subsection{Earlier work and relatives}
+
+The heights were entered in the OEIS by the author in December 2022
+(A358838), with Jane Street's page as their source, and the results of
+the present paper were posted on the author's blog at the time (see the
+declaration at the end, and \cite{web}). To our knowledge nothing else
+has been published on the heights; the upper bound of
+Proposition~\ref{prop:height} was suggested by Jianing Song. Sequences
+in the spirit of the sidewalk, in which the jumps are given by the terms
+of the sequence itself, have since entered the OEIS (A360593 to A360595,
+A360744 to A360746).
+
+The move up, $n \mapsto \lceil 3n/2 \rceil$, is the map of Mahler's
+$Z$-numbers \cite{Ma68} and of the work of Odlyzko and Wilf on the
+Josephus problem \cite{OW91}, and one of the maps studied by Dubickas
+\cite{Du09}; always moving up from bead $1$ gives the sequence A061419.
+Those works follow one orbit of the map, forever upward. Here each black
+bead starts such an orbit, its \emph{up-chain}, the up-chains partition
+the integers, and the questions are about how one passes from one to
+another by halving. Moving up from the odd beads and down from the even
+ones is the $3x + 1$ map \cite{La11}; a shortest recitation is free to
+choose, and nothing in this paper bears on the $3x+1$ problem. The
+growth of the tree of black beads, on the other hand, is tied to the
+parities along the up-chains, that is, to the distribution of numbers
+$\xi (3/2)^k$ modulo $1$ (Conjecture~\ref{conj:tree}).
+
+\emph{Base $3/2$.} The closest framework is the number system in
+rational base $3/2$ of Akiyama, Frougny and Sakarovitch \cite{AFS08}.
+Every positive integer is written in a unique way
+$n = \frac{1}{2} \sum_i a_i (3/2)^i$ with digits $a_i \in \{0, 1, 2\}$;
+the last digit is $a_0 \equiv 2n \pmod 3$, and the digits before it are
+those of $\lfloor 2n/3 \rfloor$. The rosary reads in these terms as
+follows (the names are those of Sections~\ref{sec:rosary}
+and~\ref{sec:winner}):
+\begin{itemize}
+\tightlist
+\item a bead is black exactly when its last digit is $2$;
+\item $\lambda$, the inverse of the move up, erases the last digit;
+\item the move up appends the least digit that is allowed, $0$ after an
+  even bead and $1$ after an odd one;
+\item the seed of a bead is its longest prefix that ends in $2$, and its
+  lambda exponent is the number of digits after its last $2$.
+\end{itemize}
+So the up-chain of $n$ spells what \cite{AFS08} calls the \emph{minimal
+word} of $n$, which is the sequence of the parities along the chain.
+These words were introduced to study Mahler's problem and the Josephus
+problem, and Dubickas studies them in \cite{Du09}. A minimal word is not
+ultimately periodic (\cite[Proposition~26]{AFS08}, \cite{Du09}), and it
+has more than $1.7095\,k$ factors of length $k$ for $k$ large
+\cite[Corollary~4]{Du09}; see \cite{St26} for recent results and for
+what is open. Lemma~\ref{lem:changes} below is the elementary part of
+this, and all that Theorem~\ref{thm:covers} needs.
+
+What the rosary adds is the move down. Halving is not simple in base
+$3/2$: how to read the digits of $n/2$ from those of $n$ is asked as a
+question by Eliahou and Verger-Gaugry \cite{EV25}, who relate this
+number system to the $3x + 1$ map. Lemma~\ref{lem:comm} says that in
+some cases halving, once or twice, commutes with erasing the last digit,
+and Theorem~\ref{thm:winner} rests on following two neighbors digit by
+digit. We did not find these statements, or the heights, in that
+literature.
+
+Naming the nodes of a tree by finite sequences of integers, as
+Corollary~\ref{cor:address} does, is classical: it is the Ulam--Harris
+labeling of probability theory \cite[Chapter~VI]{Ha63} and the Gorn
+address of computer science \cite{Go67}.
+
+\subsection{Formal verification}
+
+The lemmas, propositions, theorems and corollaries of this paper are
+stated and proved in the Lean~4 proof assistant, without any library
+except for the logarithms of Proposition~\ref{prop:height}; the names of
+the Lean theorems are given after each statement and collected in
+Section~\ref{sec:lean}, which also says where Lean's statements differ
+from those of the text and names the clauses that are in the text
+only. Short proofs are given in the text; for the others the text has
+the idea and Appendix~\ref{app:proofs} the complete
+proof.
+
+\section{The rosary}\label{sec:rosary}
+
+\subsection{Moves}
+
+Moves are written \emph{after} the bead they apply to and read from left
+to right: $nU = \lceil 3n/2 \rceil$, $nD = \lfloor n/2 \rfloor$ for
+$n \ge 2$, and $1\,UUUUD = 4$. Three more maps run the moves backwards:
+$n\lambda = \lfloor 2n/3 \rfloor$ for a white bead $n$, and
+$n\mu = 2n$, $n\nu = 2n + 1$.
+
+\begin{lemma}[moves]\label{lem:moves}
+\begin{enumerate}
+\tightlist
+\item $U$ is injective and its image is the set of white beads:
+  $(2j - 1)U = 3j - 1$ and $(2j)U = 3j$. Hence $n\lambda U = n$ for every
+  white $n$ and $nU\lambda = n$ for every $n$. A black bead is never
+  reached by a move up.
+\item The beads that go down to $n$ are exactly $n\mu$ and $n\nu$.
+\end{enumerate}
+\end{lemma}
+
+(Lean: \lean{up\_odd}, \lean{up\_even}, \lean{up\_injective},
+\lean{up\_white}, \lean{lam\_up}, \lean{up\_lam}, \lean{black\_not\_up},
+\lean{down\_eq\_iff}.) So a white bead can be reached in three ways, up
+from $n\lambda$ or down from $n\mu$ or $n\nu$, and a black bead in two
+ways only, both from above. The move down is the move to the parent in
+the binary tree whose nodes are numbered level by level; the move up
+multiplies by $3/2$, rounding up.
+
+\subsection{Heights}
+
+\begin{proposition}[bounds]\label{prop:height}
+Every bead has a finite height, and for all $n \ge 2$,
+\[
+  \frac{\log_2(n+1) - 1}{\log_2(3/2)} \;\le\; h(n) \;\le\;
+  4 + \frac{3 \log_2 n}{\log_2(9/8)},
+\]
+where $1/\log_2(3/2) = 1.7095\ldots$ and $3/\log_2(9/8) = 17.654\ldots$.
+\end{proposition}
+
+(Lean: \lean{exists\_reach}, \lean{height\_lower}, \lean{height\_log};
+proof in Appendix~\ref{app:height}.) Every bead $n > 1$ is at most three
+moves away from a smaller bead $m$: one move up if $n$ is white, up, up,
+down if it is black; and $m$ is at most about $\frac{8}{9} n$. This
+gives the upper bound, suggested by Jianing Song. For the lower bound, a
+move up multiplies the position by about $3/2$ and a move down makes it
+smaller. The lower bound is asymptotically attained along the up-chain
+of bead $1$; the upper bound is far from what is observed
+(Section~\ref{sec:open}).
+
+\subsection{White beads}
+
+\begin{lemma}[commutation]\label{lem:comm}
+Let $w$ be a white bead.
+\begin{enumerate}
+\tightlist
+\item Exactly one of $w\mu$, $w\nu$ is white. Call it $\hat{w}$. Then
+  $\hat{w}\lambda D = w\lambda$.
+\item The other one, call it $b$, is black. Both $b\mu$ and $b\nu$ are
+  white, and $b\mu\lambda DD = b\nu\lambda DD = w\lambda$.
+\end{enumerate}
+\end{lemma}
+
+(Lean: \lean{lemma1}; proof in Appendix~\ref{app:comm}, a direct
+computation.) In the diagrams below, and in those of the appendix, a
+mark under a bead gives its color, $\blackmark$ or $\whitemark$; $U$
+points to the right, $\lambda$ to the left, $D$ downwards, $\mu$ and
+$\nu$ upwards; $x$ and $y$ stand for $\mu$ or $\nu$. Both statements say
+that a loop closes:
+\[
+\begin{CD}
+\hat{w}\lambda @<\lambda<< \whitebead{\hat{w}}\\
+@VVDV @AAxA\\
+w\lambda @>U>> \whitebead{w}
+\end{CD}
+\qquad\qquad
+\begin{CD}
+by\lambda @<\lambda<< \whitebead{by}\\
+@VVDV @AAyA\\
+by\lambda D @. \blackbead{b}\\
+@VVDV @AAxA\\
+w\lambda @>U>> \whitebead{w}
+\end{CD}
+\]
+
+\begin{lemma}[white beads]\label{lem:white}
+For every white bead $w$ there is a shortest recitation to $w$ that ends
+with a move up. Equivalently, $h(w) = h(w\lambda) + 1$.
+\end{lemma}
+
+\begin{proof}
+By induction on $h = h(w)$. Take a shortest recitation to $w$ and
+suppose that it ends with a move down, from a bead
+$p \in \{w\mu, w\nu\}$ of height $h - 1$. We exhibit a recitation to
+$w\lambda$ of length at most $h - 1$; one more move up then gives a
+recitation to $w$ of length at most $h$ that ends with a move up. If $p$
+is the white bead $\hat{w}$ of Lemma~\ref{lem:comm}: by induction
+$h(\hat{w}\lambda) = h - 2$, and $\hat{w}\lambda D = w\lambda$. If $p$
+is the black bead $b$: by Lemma~\ref{lem:moves} the recitation reaches
+$b$ by a move down from a white bead $p' \in \{b\mu, b\nu\}$ of height
+$h - 2$; by induction $h(p'\lambda) = h - 3$, and
+$p'\lambda DD = w\lambda$.
+\end{proof}
+
+\begin{corollary}[black beads]\label{cor:black}
+For every black bead $b > 1$, $h(b) = 1 + \min\bigl(h(b\mu),
+h(b\nu)\bigr)$, and some shortest recitation to $b$ ends with a move up
+followed by a move down.
+\end{corollary}
+
+\begin{proof}
+A black bead is only reached by a move down
+(Lemma~\ref{lem:moves}), from $b\mu$ or $b\nu$, which are both white;
+apply Lemma~\ref{lem:white}.
+\end{proof}
+
+(Lean: \lean{lemma2}, \lean{corollary1}.) So a shortest recitation can
+be built backwards: from a white bead apply $\lambda$; from a black bead
+choose between $\mu$ and $\nu$. Theorem~\ref{thm:winner} says which.
+
+\section{Black beads: which way down}\label{sec:winner}
+
+\subsection{Chains, seeds, onyxes}
+
+The \emph{up-chain} of a bead $n$ is
+$\upc(n) = \{nU^i \mid i \ge 0\}$. By Lemma~\ref{lem:moves} the
+up-chains of the black beads partition the rosary. For a bead $n$, its
+\emph{seed} $\sigma(n)$ is the black bead whose up-chain contains $n$,
+and its \emph{lambda exponent} $\Lambda(n)$ is the number of moves up
+from the seed: $n = \sigma(n) U^{\Lambda(n)}$ and
+$\sigma(n) = n\lambda^{\Lambda(n)}$. For instance $8$ goes back by
+$\lambda$ to $5, 3, 2, 1$: $\sigma(8) = 1$ and $\Lambda(8) = 4$; and $9$
+goes back to $6$, then $4$: $\sigma(9) = 4$ and $\Lambda(9) = 2$. By
+Lemma~\ref{lem:white}, $h(n) = h(\sigma(n)) + \Lambda(n)$ (Lean:
+\lean{height\_seed}). Figure~\ref{fig:chains} shows the first
+up-chains.
+
+Black beads are also counted among themselves. Counted this way a black
+bead is called an \emph{onyx}, and its number is written in bold: onyx
+$\bn$ is the bead
+\[
+  \bn^\bullet = 3\bn - 2, \qquad
+  \mathbf{1}^\bullet = 1,\quad \mathbf{2}^\bullet = 4,\quad
+  \mathbf{3}^\bullet = 7 .
+\]
+A bold number or letter always counts onyxes; a plain one counts all the
+beads.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.66\textwidth]{figure-05.png}
+\caption{The rosary, one up-chain per row. Each row starts from a black
+bead, on the left; a move up is a step to the right. Each bead shows its
+position and its height. Each arrow leads from a bead to the one before
+it on a shortest recitation: a white bead points one step to the left
+(Lemma~\ref{lem:white}), a black bead $n$ to one of the beads $2n$,
+$2n + 1$ (Theorem~\ref{thm:winner}).}\label{fig:chains}
+\end{figure}
+
+\subsection{The theorem}
+
+\begin{theorem}[the winner]\label{thm:winner}
+Let $\bn^\bullet = 3\bn - 2 > 1$ be a black bead, and write
+$2\bn - 1 = 3^e q$ with $3 \nmid q$. Some shortest recitation to
+$\bn^\bullet$ comes down from the bead
+\[
+  w = \begin{cases}
+    \bn^\bullet\mu & \text{if } 2^{e+1} q \equiv 1 \pmod 3,\\
+    \bn^\bullet\nu & \text{if } 2^{e+1} q \equiv 2 \pmod 3.
+  \end{cases}
+\]
+Call $w$ the \emph{winner} and the other bead above $\bn^\bullet$ the
+\emph{loser}. Moreover:
+\begin{enumerate}
+\tightlist
+\item $h(\bn^\bullet) = h(w) + 1 = h(\sigma(w)) + \Lambda(w) + 1$: some
+  shortest recitation to $\bn^\bullet$ ends in
+  $\sigma(w)\,U^{\Lambda(w)} D$.
+\item The winner is the one with the larger lambda exponent, and the one
+  with the smaller seed. The loser has lambda exponent $e + 1$.
+\item $h(\bn^\bullet) \ge h(\bn^\bullet - 1)$ and
+  $h(\bn^\bullet) \ge h(\bn^\bullet + 1)$.
+\end{enumerate}
+\end{theorem}
+
+(Lean: \lean{theorem1\_part1}, \lean{theorem1\_part2} for the rule and
+the lambda exponents; \lean{theorem1\_part3} for the seeds;
+\lean{theorem1\_part4} for part~3; \lean{winner\_height},
+\lean{theorem1\_part5\_mu}, \lean{theorem1\_part5\_nu} for part~1; proof
+in Appendix~\ref{app:winner}.) The number $2\bn - 1$ is the bead
+$\bn^\bullet\nu = 6\bn - 3$ divided by $3$: the rule asks how many
+factors $3$ that bead has, and what is left once they are removed. In
+words: \emph{the winner is the candidate whose up-chain goes further
+back before it meets its seed}.
+
+Two examples. Bead $4$ is onyx $\mathbf{2}$: $2\bn - 1 = 3$, $e = 1$,
+$q = 1$, $2^{e+1} q = 4 \equiv 1$, so $\mu$ wins, $w = 8$, and
+$h(4) = h(8) + 1 = 5$; the winner $8$ has lambda exponent $4$ and seed
+$1$, the loser $9$ has lambda exponent $2 = e + 1$ and seed $4$. Bead
+$10$ is onyx $\mathbf{4}$: $2\bn - 1 = 7$, $e = 0$, $q = 7$,
+$2^{e+1} q = 14 \equiv 2$, so $\nu$ wins, $w = 21$, and
+$h(10) = h(21) + 1 = 10$. Here the loser $20$ has height $9$ as well:
+the theorem names a candidate that always works; it does not say that
+the other never does.
+
+\subsection{Idea of the proof}
+
+Follow the two candidates back, one $\lambda$ at a time, and look one
+row down as well:
+\[
+  a_i = \bn^\bullet\mu\lambda^i, \qquad b_i = \bn^\bullet\nu\lambda^i,
+  \qquad c_i = a_i D, \qquad d_i = b_i D,
+\]
+for as long as these beads are defined, and write $a, b, c, d$ for
+$a_{e+1}, b_{e+1}, c_{e+1}, d_{e+1}$.
+
+\emph{Where the two chains part.} Going back by $\lambda$ multiplies a
+multiple of $3$ by $2/3$. So the chain of
+$b_0 = 6\bn - 3 = 3^{e+1} q$ can be followed for $e + 1$ steps,
+$b_i = 2^i 3^{e+1-i} q$, and the chain of its neighbor $a_0 = b_0 - 1$
+stays next to it, $a_i = b_i - 1$. All these beads are white, except one
+of the last two, $a$ and $b = 2^{e+1} q$: that one is a seed, and the
+other candidate goes on further back. This is the rule and, in part~2,
+the lambda exponents; the seeds follow.
+
+\emph{Why the winner works.} By Lemma~\ref{lem:white}, walking along a
+chain costs one move per step, so, with Corollary~\ref{cor:black} for
+the step down,
+$h(\bn^\bullet) = e + 2 + \min(h(a), h(b))$. Now $a$ and $b$ are
+neighbors and one of them is black: say $b$, the case where $\mu$ wins.
+Suppose that $h(b) < h(a)$. Then $b$ is lower than $\bn^\bullet$, and if
+part~3 is known for the black beads lower than $\bn^\bullet$ it gives
+$h(b) \ge h(b - 1) = h(a)$, a contradiction. So $h(a) \le h(b)$: the
+minimum is on the winner's chain.
+
+\emph{Why a row below.} So part~3 has to be proved along with part~1,
+and we need the heights of the neighbors $\bn^\bullet \pm 1$. Both are
+white, and their chains are exactly the beads one row below:
+$c_i = (\bn^\bullet - 1)\lambda^i$ and
+$d_i = (\bn^\bullet + 1)\lambda^i$ for $1 \le i \le e + 1$.
+\[
+\begin{CD}
+a @<\lambda<< \cdots @<\lambda<< a_1 @<\lambda<< \whitebead{a_0 = \bn^\bullet\mu}\\
+@VVDV @VVDV @VVDV @.\\
+c @<\lambda<< \cdots @<\lambda<< c_1 @<\lambda<< \whitebead{\bn^\bullet-1}
+\end{CD}
+\qquad
+\begin{CD}
+b @<\lambda<< \cdots @<\lambda<< b_1 @<\lambda<< \whitebead{b_0 = \bn^\bullet\nu}\\
+@VVDV @VVDV @VVDV @.\\
+d @<\lambda<< \cdots @<\lambda<< d_1 @<\lambda<< \whitebead{\bn^\bullet+1}
+\end{CD}
+\]
+In the case where $\mu$ wins, $c$ is one move down from $a$, so
+$h(c) \le h(a) + 1$ and
+$h(\bn^\bullet - 1) \le h(\bn^\bullet)$. For the other neighbor, $d$ is
+one move down from $b$, which may be much higher than $a$; but $d$ is
+the right-hand neighbor of $c$, and $c$ is black, so part~3 for the
+black bead $c$, which is lower than $\bn^\bullet$, gives
+$h(d) \le h(c) \le h(a) + 1$ (unless $c = 1$, which happens for bead
+$4$ only; that bead is checked by hand) and
+$h(\bn^\bullet + 1) \le h(\bn^\bullet)$. When $\nu$ wins, $a$ and $b$
+exchange their roles, and so do $c$ and $d$.
+
+\subsection{Computing the height}\label{sec:algo}
+
+Lemma~\ref{lem:white} and Theorem~\ref{thm:winner} give an algorithm
+that computes $h(n)$ in $O(\log n)$ arithmetic operations and constant
+space: every turn of either loop adds at least $1$ to $h$, and
+$h(n) = O(\log n)$ by Proposition~\ref{prop:height}.
+\begin{verbatim}
+def height(n):
+    h = 0
+    while n > 1:
+        if n % 3 != 1:            # white: one move up from n.lambda
+            n = (2*n)//3
+            h += 1
+        else:                     # black: n becomes b_1 = (2/3)(2n+1)
+            n = (4*n + 2)//3
+            h += 2                # one move down, one move up
+            while n % 3 == 0:     # a_i = b_i - 1 and b_i are white
+                n = (2*n)//3
+                h += 1
+            if n % 3 == 1:        # b_i is black: mu wins, go on from a_i
+                n -= 1
+    return h
+\end{verbatim}
+(Lean: \lean{heightFast}, \lean{height\_eq\_heightFast}: the program,
+transcribed, computes the height. In Lean the pass through a black bead
+includes the pass through the white bead that follows, and the loop
+runs on a counter.)
+
+\section{The tree of black beads}\label{sec:onyx}
+
+\subsection{The onyx ordering}
+
+The \emph{canonical recitation} to a bead $n$ is the shortest recitation
+$1 = r_0, r_1, \ldots, r_{h(n)} = n$ built backwards by the two rules:
+$r_{i-1} = r_i\lambda$ if $r_i$ is white, and $r_{i-1}$ is the winner
+above $r_i$ if $r_i$ is black. For instance
+\[
+  1, 2, 3, 5, 8, 4, 6, 9, 14, 21, 10
+\]
+is the canonical recitation to bead $10 = \mathbf{4}^\bullet$; its black
+beads are $1 = \mathbf{1}^\bullet$, $4 = \mathbf{2}^\bullet$ and $10$.
+
+For an onyx $\bn \ge \mathbf{2}$, the \emph{onyx predecessor}
+$\bpi(\bn)$ is the onyx met just before $\bn^\bullet$ on the canonical
+recitation to $\bn^\bullet$: by Theorem~\ref{thm:winner},
+$\bpi(\bn)^\bullet = \sigma(w)$, where $w$ is the winner above
+$\bn^\bullet$. So $\bpi(\mathbf{4}) = \mathbf{2}$ and
+$\bpi(\mathbf{2}) = \mathbf{1}$. We say that $\bn$ \emph{covers} $\bm$
+when $\bpi(\bn) = \bm$, and write $\bm \preceq \bn$ when
+$\bm = \bpi^j(\bn)$ for some $j \ge 0$, that is, when $\bm^\bullet$
+appears in the canonical recitation to $\bn^\bullet$.
+
+\begin{proposition}\label{prop:pred}
+For every onyx $\bn \ge \mathbf{2}$,
+$\bpi(\bn) \le (8\bn + 1)/9 < \bn$. Consequently $\preceq$ is a
+well-founded partial order with least element $\mathbf{1}$, it agrees
+with the usual order ($\bm \preceq \bn$ implies $\bm \le \bn$), and its
+Hasse diagram is a tree rooted at $\mathbf{1}$.
+\end{proposition}
+
+\begin{proof}
+With the notation of Section~\ref{sec:winner}, the chain of the winner
+goes back to $b$ or to $a = b - 1$, whichever is white, and its seed is
+at most the image of that bead by $\lambda$, which is at most
+$\frac{1}{3}(2b - 1)$ in both cases. Since
+$b = b_{e+1} \le b_1 = 4\bn - 2$, this gives
+$3\bpi(\bn) - 2 = \sigma(w) \le \frac{1}{3}(8\bn - 5)$.
+\end{proof}
+
+(Lean: \lean{proposition2}. The bound is attained:
+$\bpi(\mathbf{10}) = \mathbf{9}$. Figure~\ref{fig:tree} shows the
+beginning of the tree.)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figure-11.png}
+\caption{The onyx tree on the first $70$ onyxes, with its root, onyx
+$\mathbf{1}$, at the bottom. Each onyx sits above its onyx predecessor.
+Onyx $\mathbf{1}$ already has six children here ($\mathbf{2}$,
+$\mathbf{5}$, $\mathbf{11}$, $\mathbf{16}$, $\mathbf{24}$ and
+$\mathbf{53}$).}\label{fig:tree}
+\end{figure}
+
+\subsection{Every onyx has infinitely many covers}
+
+The covers of the onyx $\bm$ are found along the up-chain of the black
+bead $\bm^\bullet$. Whenever a bead $k$ of that chain sits just above a
+black bead, $kD = \bn^\bullet$, it is one of the two candidates for the
+last step down to $\bn^\bullet$; and if it wins, $\bn$ covers $\bm$. Two
+things are needed. First, that the chain passes just above a black bead
+infinitely often: this happens each time the parity changes along the
+chain (Lemma~\ref{lem:parity}), and it changes forever
+(Lemma~\ref{lem:changes}). Second, that $k$ loses only finitely often:
+by Theorem~\ref{thm:winner} it can only lose to a neighbor $k \pm 1$
+with a smaller seed, so our chain would run side by side with one of the
+finitely many chains that start at a smaller black bead; and two up-chains run side by
+side only finitely many times (Lemma~\ref{lem:neighbors}).
+
+\begin{lemma}[parity]\label{lem:parity}
+For every bead $n$: $nUD$ is black if and only if $n$ and $nU$ have
+different parities.
+\end{lemma}
+
+\begin{proof}
+Check the four classes of $n$ modulo $4$: $(4j)UD = 3j$,
+$(4j+1)UD = 3j+1$, $(4j+2)UD = 3j+1$, $(4j+3)UD = 3j+2$, while
+$(4j)U = 6j$, $(4j+1)U = 6j+2$, $(4j+2)U = 6j+3$, $(4j+3)U = 6j+5$.
+\end{proof}
+
+\begin{lemma}[parity changes]\label{lem:changes}
+Along any up-chain $n, nU, nU^2, \ldots$ the parity changes infinitely
+often. More precisely, $n, nU, \ldots, nU^{r-1}$ are all even if and
+only if $2^r \mid n$, and all odd if and only if $2^r \mid n + 1$.
+\end{lemma}
+
+\begin{proof}
+If $n$ is even then $nU = \frac{3}{2} n$; if $n$ is odd then
+$nU + 1 = \frac{3}{2}(n + 1)$. Iterate.
+\end{proof}
+
+\begin{lemma}[neighboring up-chains]\label{lem:neighbors}
+Let $\upc(m)$ and $\upc(n)$ be two disjoint up-chains. Then
+$\upc(n) \cap (\upc(m) + 1)$ is finite. More precisely, if it is not
+empty and $a$ is the least element of $\upc(m)$ such that
+$a + 1 \in \upc(n)$, then it has exactly $1 + v_2(a + 1)$ elements,
+where $v_2$ is the $2$-adic valuation.
+\end{lemma}
+
+\begin{proof}
+Put $x_r = aU^r$ and $y_r = (a+1)U^r$. Since the chains are disjoint,
+$a \ge 3$ (otherwise $a + 1 = aU$), hence $a < a + 1 < aU$ and, $U$
+being strictly increasing, $x_r < y_r < x_{r+1}$ for all $r$. By the
+choice of $a$, every element of the intersection is at least $a + 1$,
+so it is one of the $y_r$, the elements of $\upc(n)$ from $a + 1$ on;
+and the only element of $\upc(m) + 1$ that $y_r$ can be equal to is
+$x_r + 1$. Now $y_{r+1} - x_{r+1} = (y_r - x_r) + \lceil y_r/2 \rceil -
+\lceil x_r/2 \rceil$ is non-decreasing in $r$, and when
+$y_r - x_r = 1$ it remains equal to $1$ if and only if $x_r$ is odd. By
+Lemma~\ref{lem:changes} this happens exactly for $r \le v_2(a + 1)$.
+\end{proof}
+
+(Lean: \lean{lemma6}; \lean{lemma7}, \lean{lemma7\_even},
+\lean{lemma7\_odd}; \lean{lemma8} for the finiteness and
+\lean{gap\_one\_iff} for the count. Two up-chains can keep each other
+company for a while: $\upc(256) \cap (\upc(22) + 1)$ has nine elements,
+$2^8, 2^7 3, \ldots, 3^8$.)
+
+\begin{theorem}\label{thm:covers}
+Every onyx has infinitely many covers.
+\end{theorem}
+
+\begin{proof}
+Fix an onyx $\bm$ and let
+$S = \{k \in \upc(\bm^\bullet) \mid kD \text{ is black and } kD > 1\}$.
+By Lemmas~\ref{lem:parity} and~\ref{lem:changes}, $S$ is infinite. For
+$k \in S$ write $kD = \bn^\bullet$; then
+$\{k, k'\} = \{\bn^\bullet\mu, \bn^\bullet\nu\}$, where the sibling
+$k' = k \pm 1$ is white. By Theorem~\ref{thm:winner}, $k$ is the winner,
+so that $\bpi(\bn) = \bm$, if and only if
+$\sigma(k') > \sigma(k) = \bm^\bullet$. Suppose not: then
+$k' \in \upc(\boldsymbol{j}^\bullet)$ for some onyx
+$\boldsymbol{j} < \bm$, and
+\[
+  k \in \upc(\bm^\bullet) \cap
+  \bigl((\upc(\boldsymbol{j}^\bullet) + 1) \cup
+        (\upc(\boldsymbol{j}^\bullet) - 1)\bigr).
+\]
+By Lemma~\ref{lem:neighbors}, applied twice (with the roles of the two
+chains exchanged for the part with $-1$), this set is finite for each of
+the finitely many $\boldsymbol{j} < \bm$. So all but finitely many
+$k \in S$ are winners, and distinct $k$ give distinct black beads $kD$
+(two beads with the same $kD$ are siblings, which have different seeds),
+hence distinct onyxes that cover $\bm$.
+\end{proof}
+
+(Lean: \lean{theorem4}.)
+
+\subsection{The address of an onyx}
+
+Order the covers of each onyx increasingly and number them from $1$.
+For $\bn \ge \mathbf{2}$ let $\iota(\bn)$ be the rank of $\bn$ among the
+covers of $\bpi(\bn)$, and let $\ell$ be the depth of $\bn$ in the tree
+($\bpi^{\ell}(\bn) = \mathbf{1}$). The \emph{address} of $\bn$ says where it
+sits in the tree, read from the root:
+\[
+  v(\bn) = \bigl(\iota(\bpi^{\ell-1}(\bn)), \ldots, \iota(\bpi(\bn)),
+  \iota(\bn)\bigr), \qquad v(\mathbf{1}) = () .
+\]
+The covers of $\mathbf{1}$ are $\mathbf{2}, \mathbf{5}, \mathbf{11},
+\mathbf{16}, \mathbf{24}, \mathbf{53}, \ldots$, those of $\mathbf{2}$
+are $\mathbf{3}, \mathbf{4}, \mathbf{6}, \mathbf{41}, \mathbf{92},
+\ldots$, and the first addresses are
+\begin{center}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+$\bn$ & $\mathbf{1}$ & $\mathbf{2}$ & $\mathbf{3}$ & $\mathbf{4}$ &
+$\mathbf{5}$ & $\mathbf{6}$ & $\mathbf{7}$ & $\mathbf{8}$ &
+$\mathbf{9}$ & $\mathbf{10}$ & $\mathbf{11}$ \\
+\midrule
+$v(\bn)$ & $()$ & $(1)$ & $(1,1)$ & $(1,2)$ & $(2)$ & $(1,3)$ &
+$(1,1,1)$ & $(2,1)$ & $(2,1,1)$ & $(2,1,1,1)$ & $(3)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{corollary}[addresses]\label{cor:address}
+The map $v$ is a bijection from the onyxes onto the set of finite
+sequences of positive integers, and $\bm \preceq \bn$ if and only if
+$v(\bm)$ is a prefix of $v(\bn)$: the onyx ordering is isomorphic to the
+full infinitely branching tree.
+\end{corollary}
+
+\begin{proof}
+Injectivity and the prefix property hold in any rooted tree whose nodes
+have their children numbered; surjectivity is Theorem~\ref{thm:covers}.
+\end{proof}
+
+(Lean: \lean{corollary2\_injective}, \lean{corollary2\_surjective},
+\lean{corollary2\_prefix}.)
+
+\subsection{The foraging sequence}
+
+Let $\rho$ be the reluctant recitation of \cite{R26}: $\rho(0) = 1$, and
+from $\rho(i)$ Jane moves down if the bead below has not been told, up
+otherwise. Replace each $\rho(i)$ by the onyx of its seed and remove
+direct repetitions:
+\[
+  \mathbf{1}, \mathbf{2}, \mathbf{3}, \mathbf{5}, \mathbf{4},
+  \mathbf{14}, \mathbf{5}, \mathbf{8}, \mathbf{6}, \mathbf{1},
+  \mathbf{11}, \mathbf{41}, \mathbf{31}, \mathbf{5}, \mathbf{12},
+  \mathbf{9}, \mathbf{7}, \mathbf{17}, \mathbf{13}, \mathbf{10},
+  \mathbf{2}, \ldots
+\]
+
+\begin{corollary}[foraging]\label{cor:forage}
+This sequence is infinite and takes every value infinitely often.
+\end{corollary}
+
+\begin{proof}
+By the main theorem of \cite{R26}, $\rho$ visits every bead exactly
+once. So Jane is in $\upc(\bm^\bullet)$ at infinitely many times, and
+outside of it at infinitely many times: the onyx of $\sigma(\rho(i))$
+takes the value $\bm$ on infinitely many maximal runs.
+\end{proof}
+
+(Lean: \lean{corollary3}.)
+
+\section{Open questions}\label{sec:open}
+
+\begin{conjecture}[typical heights]\label{conj:typical}
+Let $\gamma = 11/(9 \log_2 3 - 11) \approx 3.369$. For every
+$\varepsilon > 0$, the set of the beads $n$ with
+$|h(n)/\log_2 n - \gamma| > \varepsilon$ has natural density $0$; and
+the fluctuations of $h(n)$ around $\gamma \log_2 n$ are Gaussian, of
+order $\sqrt{\log_2 n}$.
+\end{conjecture}
+
+Heuristic: follow the canonical recitation backwards and suppose that
+the residues modulo $3$ are equidistributed. Cut the recitation into
+cycles of two kinds. A white bead (probability $2/3$) is a cycle by
+itself: one move, and the position is multiplied by $2/3$. A black bead
+$\bn^\bullet$ (probability $1/3$) makes a cycle with the white bead that
+always follows it: $e + 3$ moves, where $e$ is the exponent of $3$ in
+$2\bn - 1$, of mean $1/2$, and the position is multiplied by
+$2 \cdot (2/3)^{e+2}$. On average a cycle has $11/6$ moves and
+decreases $\log_2$ of the position by
+$\frac{3}{2}\log_2\frac{3}{2} - \frac{1}{3} =
+\frac{1}{6}\log_2\frac{3^9}{2^{11}}$.
+Numerically the mean of $h(n)/\log_2 n$ over $3000$ random $n$ of $64$,
+$256$ and $1024$ bits is $3.292$, $3.349$ and $3.363$, and the standard
+deviation of $h(n)$ is about $2.0\sqrt{\log_2 n}$.
+
+\begin{question}[extreme heights]\label{q:extreme}
+We have $\liminf h(n)/\log_2 n = 1/\log_2(3/2) \approx 1.7095$
+(Proposition~\ref{prop:height}). What is $\limsup h(n)/\log_2 n$?
+Proposition~\ref{prop:height} gives at most $17.66$; the largest value
+observed for $10^3 \le n < 10^6$ is about $5.33$, at $n = 966655$.
+\end{question}
+
+\begin{conjecture}[growth of the onyx tree]\label{conj:tree}
+The $k$-th cover $\boldsymbol{s}_{\bm}(k)$ of any onyx $\bm$ satisfies
+$\boldsymbol{s}_{\bm}(k)^{1/k} \to 9/4$; equivalently, $\bm$ has about
+$\frac{1}{2}\log_{3/2} N$ covers below $N$.
+\end{conjecture}
+
+By the proof of Theorem~\ref{thm:covers} this amounts to saying that
+the parity changes with asymptotic frequency $1/2$ along the up-chain
+$\upc(\bm^\bullet)$. This is a statement of the same nature as Mahler's
+problem \cite{Ma68} on the distribution of $\xi (3/2)^k$ modulo $1$,
+and is
+presumably very hard. In the words of \cite{AFS08}, it says that two
+consecutive digits of the minimal word of $\bm^\bullet$ differ with
+frequency $1/2$. What is proved about these words is far from that
+(they are not ultimately periodic, and their complexity is at least
+linear with slope $1.7095$ \cite{Du09}); Dubickas conjectures that every
+finite word of zeros and ones occurs in each of them. For the word
+obtained from $0$ by appending the largest digit allowed each time
+(their \emph{saturated} words), Eliahou and Verger-Gaugry conjecture
+that the digits $1$ and $2$ are equidistributed
+\cite[Conjecture~4.2]{EV25}. A more accessible question: describe the
+distribution of the depth of $\bn$ in the onyx tree.
+
+\begin{question}[streaks of equal heights]\label{q:streaks}
+Long streaks of neighboring beads share the same height
+(Figure~\ref{fig:streaks}). How long can they get?
+\end{question}
+
+The results above explain how a streak grows. By Lemma~\ref{lem:white},
+$h(nU) = h(n) + 1$ for every bead $n$. So one move up carries a streak
+of $L$ beads onto $L$ consecutive white beads, which again share the
+same height and are spread over about $3L/2$ positions: streaks breed
+longer streaks. Only the black beads in between can break the new
+streak, and by Theorem~\ref{thm:winner} a black bead other than bead $1$
+is never lower than its two neighbors. What is missing is how often a
+black bead falls in line with them. After bead $1$, the first $10^6$ beads have $28$
+successive records; five of them:
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+length of the streak & $14$ & $69$ & $106$ & $305$ & $735$ \\
+it starts at bead & $170$ & $4\,711$ & $20\,303$ & $165\,057$ &
+$940\,908$ \\
+height & $17$ & $36$ & $45$ & $61$ & $68$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Are the streaks unbounded? Does the longest streak below $n$ grow like
+$\sqrt{n}$, as these numbers suggest?
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figure-04.png}
+\caption{The heights of the first $10\,000$ beads, with positions on a
+logarithmic scale. The horizontal dashes are streaks of neighboring
+beads of equal height.}\label{fig:streaks}
+\end{figure}
+
+\section{Formal verification, data and code}\label{sec:lean}
+
+The Lean~4 sources are in the directory \texttt{formal} of the
+repository of \cite{web}, in the projects \texttt{jane-s-rosary} (no
+library) and \texttt{jane-s-rosary-real} (with Mathlib, for
+\lean{height\_log} only). Each has an audit file that prints the axioms
+of its theorems: the three standard axioms of Lean at most. The Lean
+names keep the numbering of the web article \cite{web}, which differs
+from the numbering of this paper.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+\toprule
+statement & Lean \\
+\midrule
+Lemma~\ref{lem:moves} & \lean{up\_odd}, \lean{up\_even},
+  \lean{up\_injective}, \lean{up\_white}, \lean{lam\_up},
+  \lean{up\_lam}, \lean{black\_not\_up}, \lean{down\_eq\_iff} \\
+Proposition~\ref{prop:height} & \lean{exists\_reach},
+  \lean{height\_lower}, \lean{height\_log} \\
+Lemma~\ref{lem:comm} & \lean{lemma1} \\
+Lemma~\ref{lem:white}, Corollary~\ref{cor:black} & \lean{lemma2},
+  \lean{corollary1} \\
+Theorem~\ref{thm:winner} & \lean{theorem1\_part1} to
+  \lean{theorem1\_part4}, \lean{winner\_height},
+  \lean{theorem1\_part5\_mu}, \lean{theorem1\_part5\_nu} \\
+the algorithm & \lean{height\_eq\_heightFast} \\
+Proposition~\ref{prop:pred} & \lean{proposition2} \\
+Lemmas~\ref{lem:parity} to~\ref{lem:neighbors} & \lean{lemma6},
+  \lean{lemma7}, \lean{lemma7\_even}, \lean{lemma7\_odd},
+  \lean{lemma8}, \lean{gap\_one\_iff} \\
+Theorem~\ref{thm:covers} & \lean{theorem4} \\
+Corollary~\ref{cor:address} & \lean{corollary2\_injective},
+  \lean{corollary2\_surjective}, \lean{corollary2\_prefix} \\
+Corollary~\ref{cor:forage} & \lean{corollary3} \\
+\bottomrule
+\end{tabular}
+\caption{The Lean theorems.}\label{tab:lean}
+\end{table}
+
+Where Lean's statements differ from the text:
+\begin{itemize}
+\tightlist
+\item ``Bead $n$ is reached in $k$ moves'' is an inductive definition in
+  Lean, and the height is the least such $k$. The lower bound of
+  Proposition~\ref{prop:height} is stated without fractions,
+  $(n + 1)\,2^{h(n)} \le 2 \cdot 3^{h(n)}$, and the upper bound with
+  natural logarithms. The partition into up-chains
+  (Section~\ref{sec:winner}) is \lean{seed\_spec} and
+  \lean{seed\_upPow}.
+\item Theorem~\ref{thm:winner} is split. The rule (which candidate has
+  the larger lambda exponent, from $2^{e+1} q$ modulo $3$) is
+  \lean{theorem1\_part2}; that the candidate with the larger lambda
+  exponent has the smaller seed is \lean{theorem1\_part3}; that it is
+  not higher than the other, and the formula of part~1, are
+  \lean{winner\_height}, \lean{theorem1\_part5\_mu} and
+  \lean{theorem1\_part5\_nu}. Lean's ``winner'' is
+  defined as the candidate with the larger lambda exponent.
+\item Lemma~\ref{lem:neighbors}: \lean{lemma8} states the finiteness
+  (the steps at which the two chains are one apart are bounded);
+  \lean{gap\_one\_iff} states that the chains of $a$ and $a + 1$ are one
+  apart after $r$ steps exactly when $2^r$ divides $a + 1$. The count
+  $1 + v_2(a + 1)$ follows from the two and from the reduction to the
+  least $a$ (the first lines of the proof); it is not stated in Lean as
+  one theorem.
+\item Three kinds of clauses are in the text only. (a) The clauses that
+  say how a shortest recitation ends, in Lemma~\ref{lem:white},
+  Corollary~\ref{cor:black} and Theorem~\ref{thm:winner}: Lean has the
+  identities between heights that they amount to. (b) In
+  Proposition~\ref{prop:pred}, what follows ``consequently'':
+  \lean{proposition2} is the inequality, with $\bpi(\bn) \ge \mathbf{1}$
+  and the seed of the winner. (c) The count just mentioned.
+\item The canonical recitation is not defined in Lean: the predecessor
+  is defined directly, as the onyx of the seed of the winner, and
+  $\preceq$ by iterating it. That the ranks in an address are positive
+  is \lean{rank\_pos}.
+\item Theorem~\ref{thm:covers} reads: for every onyx $\bm$ and every
+  bound $N$ there is an onyx $\bn > N$ with $\bpi(\bn) = \bm$.
+\item Corollary~\ref{cor:forage} reads: for every black bead $B$ and
+  every time $T$ there is a time $i \ge T$ at which Jane is outside the
+  up-chain of $B$ and her next move brings her into it.
+\end{itemize}
+
+The statements were also tested by programs, kept in the same
+repository, in the directory \texttt{research/jane-s-rosary}: the
+lemmas, Theorem~\ref{thm:winner} and the chains of its proof on the
+beads below $60\,000$, the agreement of the algorithm of
+Section~\ref{sec:algo} with a breadth-first search on the same range,
+Proposition~\ref{prop:height} and the records of
+Question~\ref{q:streaks} on the beads up to $10^6$
+(\texttt{check\_shortest.py}), Proposition~\ref{prop:pred},
+Lemmas~\ref{lem:parity} to~\ref{lem:neighbors} and the examples of Section~\ref{sec:onyx} on the onyxes below $20\,000$
+(\texttt{check\_onyx.py}), and the numbers quoted with
+Conjecture~\ref{conj:typical} and Question~\ref{q:extreme}
+(\texttt{height\_statistics.py}).
+
+\appendix
+\section{Proofs}\label{app:proofs}
+\subsection{Proof of Proposition~\ref{prop:height}}\label{app:height}
+
+\begin{proof} Let \(n > 1\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(n\) is white, then \(n = mU\) with
+  \(m = n\lambda = \lfloor 2n/3 \rfloor < n\).
+\item
+  If \(n\) is black and \(n \not\equiv 1 \pmod 9\), then \(n = mU^2D\)
+  with \(m = n\mu\lambda^2 = \lfloor 8n/9 \rfloor < n\).
+\item
+  If \(n \equiv 1 \pmod 9\), then \(n = mU^2D\) with
+  \(m = n\nu\lambda^2 = \lceil 8n/9 \rceil < n\).
+\end{itemize}
+
+In all three cases \(h(n) \leq 3 + h(m)\),
+\(m \geq \lfloor 2n/3 \rfloor\) and \(m - 7 \leq \frac{8}{9}(n-7)\). By
+induction on \(n\), every bead has a finite height.
+
+\emph{Upper bound.} We prove a little more: for all \(n \geq 8\),
+
+\[h(n) \;\leq\; 4 + 3\log_{9/8}(n-7), \qquad\text{with equality at } n = 8 .\]
+
+The induction starts from the heights of the first eleven beads, found
+by hand:
+\begin{center}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+$n$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ \\
+\midrule
+$h(n)$ & $0$ & $1$ & $2$ & $5$ & $3$ & $6$ & $9$ & $4$ & $7$ & $10$ & $10$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Beads \(8\) to \(11\).} For \(n = 8\) both sides are \(4\). For
+  \(n = 9, 10, 11\) the height is at most \(10\), and the right-hand
+  side is at least \(4 + 3\log_{9/8} 2 \approx 21.65\).
+\item
+  \emph{Beads from \(12\) on.} Then
+  \(m \geq \lfloor 2n/3 \rfloor \geq 8\), so the bound holds for \(m\),
+  and \(m - 7 \leq \frac{8}{9}(n-7)\) says that
+  \(\log_{9/8}(m-7) \leq \log_{9/8}(n-7) - 1\). Hence
+  \[h(n) \;\leq\; 3 + h(m) \;\leq\; 3 + 4 + 3\log_{9/8}(m-7) \;\leq\; 4 + 3\log_{9/8}(n-7) .\]
+\end{itemize}
+
+The proposition follows. For \(n \geq 8\), replace \(n - 7\) by \(n\)
+and \(\log_{9/8} n\) by \(\log_2 n/\log_2(9/8)\). For
+\(2 \leq n \leq 7\) the table gives \(h(n) \leq 9\), and the bound is at
+least \(4 + 3\log_{9/8} 2 \approx 21.65\).
+
+\emph{Lower bound.} Note that \(nU + 1 \leq \frac{3}{2}(n+1)\) and
+\(nD < n\), so a recitation of length \(h\) starting at \(1\) ends at a
+bead \(n\) with \(n + 1 \leq 2\,(3/2)^h\), that is,
+\(\log_2(n+1) - 1 \leq h \log_2(3/2)\). \end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:comm}}\label{app:comm}
+
+\begin{proof} Direct computation. If \(w = 3k+2\), then
+\(w\lambda = 2k+1\), the white bead is \(\hat{w} = w\nu = 6k+5\) and the
+black bead is \(b = w\mu = 6k+4\):
+
+\[
+\begin{CD}
+4k+3 @<\lambda<< \whitebead{6k+5}\\
+@VVDV @AA\nu A\\
+2k+1 @>U>> \whitebead{3k+2}
+\end{CD}
+\qquad
+\begin{CD}
+8k+5 @<\lambda<< \whitebead{12k+8}\\
+@VVDV @AA\mu A\\
+4k+2 @. \blackbead{6k+4}\\
+@VVDV @AA\mu A\\
+2k+1 @>U>> \whitebead{3k+2}
+\end{CD}
+\qquad
+\begin{CD}
+8k+6 @<\lambda<< \whitebead{12k+9}\\
+@VVDV @AA\nu A\\
+4k+3 @. \blackbead{6k+4}\\
+@VVDV @AA\mu A\\
+2k+1 @>U>> \whitebead{3k+2}
+\end{CD}
+\]
+
+If \(w = 3k\), then \(w\lambda = 2k\), the white bead is
+\(\hat{w} = w\mu = 6k\) and the black bead is \(b = w\nu = 6k+1\):
+
+\[
+\begin{CD}
+4k @<\lambda<< \whitebead{6k}\\
+@VVDV @AA\mu A\\
+2k @>U>> \whitebead{3k}
+\end{CD}
+\qquad
+\begin{CD}
+8k+1 @<\lambda<< \whitebead{12k+2}\\
+@VVDV @AA\mu A\\
+4k @. \blackbead{6k+1}\\
+@VVDV @AA\nu A\\
+2k @>U>> \whitebead{3k}
+\end{CD}
+\qquad
+\begin{CD}
+8k+2 @<\lambda<< \whitebead{12k+3}\\
+@VVDV @AA\nu A\\
+4k+1 @. \blackbead{6k+1}\\
+@VVDV @AA\nu A\\
+2k @>U>> \whitebead{3k}
+\end{CD}
+\]
+
+Each arrow of these six diagrams is one line of arithmetic; in the first
+one, for instance, \((6k+5)\lambda = \lfloor (12k+10)/3 \rfloor = 4k+3\)
+and \((4k+3)D = 2k+1\). In all six the loop closes: the left-hand side
+comes down onto the very bead, \(w\lambda\), from which the bottom arrow
+leads up to \(w\). This is statement 1 for the small diagrams and
+statement 2 for the tall ones.\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:winner}}\label{app:winner}
+
+\begin{proof} Recall the notation of Section~\ref{sec:winner}:
+\(2\bn - 1 = 3^e q\) with \(3 \nmid q\); the two candidates
+followed back, \(a_i = \bn^\bullet\mu\lambda^i\) and
+\(b_i = \bn^\bullet\nu\lambda^i\); the beads one row down,
+\(c_i = a_iD\) and \(d_i = b_iD\); and \(a, b, c, d\) for
+\(a_{e+1}, b_{e+1}, c_{e+1}, d_{e+1}\). There are three steps.
+
+\textbf{Step 1: the two chains.} \emph{For \(0 \leq i \leq e+1\) the
+beads \(a_i\) and \(b_i\) are defined, and}
+
+\[b_i = 2^i\,3^{e+1-i}\,q, \qquad a_i = b_i - 1 .\]
+
+\emph{For \(i \leq e\) both are white. Of the last two,
+\(a = 2^{e+1}q - 1\) and \(b = 2^{e+1}q\), exactly one is black: \(b\)
+if \(2^{e+1}q \equiv 1 \pmod 3\), and \(a\) if
+\(2^{e+1}q \equiv 2 \pmod 3\).}
+
+Indeed \(a_0 = 6\bn-4\) and \(b_0 = 6\bn-3\). For
+\(i \leq e\), \(b_i = 2^i 3^{e+1-i} q\) is divisible by \(3\), so
+\(b_i \equiv 0\) and \(a_i \equiv 2 \pmod 3\): both are white, and one
+checks \(b_i\lambda = \frac{2}{3}b_i = b_{i+1}\) and
+\(a_i\lambda = \lfloor \frac{2}{3}(b_i - 1) \rfloor = b_{i+1} - 1 = a_{i+1}\).
+Finally \(b_{e+1} = 2^{e+1}q\) is not divisible by \(3\): if it is
+\(\equiv 1\) then \(b_{e+1}\) is black and \(a_{e+1} \equiv 0\) is
+white, and if it is \(\equiv 2\) then \(b_{e+1}\) is white and
+\(a_{e+1} \equiv 1\) is black.
+
+The candidate whose chain has just reached a black bead has lambda
+exponent \(e+1\), and that bead is its seed; the other candidate has a
+larger lambda exponent. By the rule, the first one is the loser and the
+second one the winner: this is the first and the last claim of part 2.
+
+\textbf{Step 2: the seeds.} The loser's seed is the black bead
+\(s \in \{a, b\}\), and \(s \geq 4\) (indeed \(s = 1\) would mean
+\(b = 2\), which forces \(\bn = \mathbf{1}\)). The winner's
+seed is at most \((s \pm 1)\lambda \leq \frac{2}{3}(s+1) < s\). This is
+the rest of part 2.
+
+\textbf{Step 3: the heights (parts 3 and 1).} For \(1 \le i \le e+1\) we
+have \(d_i = b_i/2\) and \(c_i = d_i - 1\). The same computation as in
+Step 1 gives \(c_i = (\bn^\bullet-1)\lambda^i\) and
+\(d_i = (\bn^\bullet+1)\lambda^i\), with \(c_i\) and \(d_i\)
+white for \(i \leq e\). So the two ladders of the sketch commute:
+
+\[
+\begin{CD}
+a @<\lambda<< \cdots @<\lambda<< a_1 @<\lambda<< \whitebead{a_0 = \bn^\bullet\mu}\\
+@VVDV @VVDV @VVDV @.\\
+c @<\lambda<< \cdots @<\lambda<< c_1 @<\lambda<< \whitebead{\bn^\bullet-1}
+\end{CD}
+\]
+
+\[
+\begin{CD}
+b @<\lambda<< \cdots @<\lambda<< b_1 @<\lambda<< \whitebead{b_0 = \bn^\bullet\nu}\\
+@VVDV @VVDV @VVDV @.\\
+d @<\lambda<< \cdots @<\lambda<< d_1 @<\lambda<< \whitebead{\bn^\bullet+1}
+\end{CD}
+\]
+
+Every bead from which a \(\lambda\) arrow starts is white, so by
+Lemma~\ref{lem:white} it is one higher than the bead the arrow
+points to. Reading the rows from right to left, and using
+Corollary~\ref{cor:black} for the step down to
+\(\bn^\bullet\),
+
+\[h(\bn^\bullet) = \min\big(h(a), h(b)\big) + e + 2, \qquad
+  h(\bn^\bullet-1) = h(c) + e + 1, \qquad h(\bn^\bullet+1) = h(d) + e + 1. \tag{$\ast$}\]
+
+Modulo \(3\) there are only two configurations:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+& $a$ & $b = a+1$ & $c = aD$ & $d = bD = c+1$ \\
+\midrule
+$\mu$ wins & white & \textbf{black} & \textbf{black} & white \\
+$\nu$ wins & \textbf{black} & white & white & \textbf{black} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We prove parts 3 and 1 by induction on \(h(\bn^\bullet)\).
+The bead \(\mathbf{2}^\bullet = 4\) is checked directly (\(h(3) = 2\),
+\(h(4) = 5\), \(h(5) = 3\), and \(1\,U^4 D = 4\) with
+\(\sigma(4\mu) = \sigma(8) = 1\)). It is the only case in which
+\(c = 1\), so from now on \(c > 1\).
+
+\emph{Case ``\(\mu\) wins''.} If we had \(h(b) < h(a)\), then by
+\((\ast)\) \(h(b) < h(\bn^\bullet)\), and the induction
+hypothesis (part 3) applied to the black bead \(b\) would give
+\(h(b) \geq h(b-1) = h(a)\), a contradiction. Hence
+\(h(\bn^\bullet) = h(a) + e + 2\), and since
+\(a = \sigma(\bn^\bullet\mu)U^{\Lambda(\bn^\bullet\mu)-e-1}\),
+Lemma~\ref{lem:white} gives part 1. Next, \(c = aD\) yields
+\(h(\bn^\bullet-1) = h(c) + e + 1 \leq h(a) + e + 2 = h(\bn^\bullet)\).
+Finally \(c\) is black with
+\(h(c) \leq h(a) + 1 < h(\bn^\bullet)\), so by induction
+\(h(d) = h(c+1) \leq h(c)\) and
+\(h(\bn^\bullet+1) = h(d) + e + 1 \leq h(\bn^\bullet)\).
+
+\emph{Case ``\(\nu\) wins''.} Symmetric: if \(h(a) < h(b)\), the
+induction hypothesis on the black bead \(a\) gives
+\(h(a) \geq h(a+1) = h(b)\), a contradiction; hence
+\(h(\bn^\bullet) = h(b) + e + 2\), which gives part 1. Then
+\(d = bD\) yields
+\(h(\bn^\bullet+1) \leq h(\bn^\bullet)\), and
+\(d\) is black with \(h(d) < h(\bn^\bullet)\), so
+\(h(c) = h(d-1) \leq h(d)\) and
+\(h(\bn^\bullet-1) \leq h(\bn^\bullet)\).\end{proof}
+
+\section*{Declaration on the use of AI tools}
+
+The results of this paper are from a blog post that the author wrote
+alone in 2022 and revised in January 2023: the heights and their bounds
+(the upper bound after a suggestion of Jianing Song),
+Lemma~\ref{lem:white}, Theorem~\ref{thm:winner} and its algorithm, the
+onyx tree and Theorem~\ref{thm:covers}. That post is kept, as it stood,
+with the web article \cite{web}. Corollary~\ref{cor:forage} was stated
+there under a conjecture that \cite{R26} proves. The present text was
+written in November 2026 by the author in collaboration with Claude, an
+AI system made by Anthropic. The collaboration covered the formalization
+of the statements in Lean, the programs, the link with the number system
+in base $3/2$, the conjectures and numerical observations of
+Section~\ref{sec:open}, and the writing of this text,
+most of which was drafted by Claude from the web article. The author set
+the questions, directed the work, read and questioned the results, and
+is the sole author of the paper: the author takes responsibility for its
+content. The statements checked in Lean do not rest on trust in either
+the author or the assistant; the correspondence between the Lean
+statements and the text, and the results of programs, rest on the usual
+reading.
+
+\begin{thebibliography}{99}
+
+\bibitem{AFS08} S.~Akiyama, Ch.~Frougny and J.~Sakarovitch, Powers of
+rationals modulo $1$ and rational base number systems, \emph{Israel J.
+Math.} 168 (2008), 53--91.
+
+\bibitem{Du09} A.~Dubickas, On integer sequences generated by linear
+maps, \emph{Glasgow Math. J.} 51 (2009), 243--252.
+
+\bibitem{EV25} S.~Eliahou and J.-L.~Verger-Gaugry, The number system in
+rational base $3/2$ and the $3x+1$ problem, \emph{C. R. Math. Acad. Sci.
+Paris} 363 (2025), 329--336; arXiv:2504.13716.
+
+\bibitem{Go67} S.~Gorn, Handling the growth by definition of mechanical
+languages, in \emph{Proc. AFIPS Spring Joint Computer Conference}, 1967,
+213--224.
+
+\bibitem{Ha63} T.~E.~Harris, \emph{The Theory of Branching Processes},
+Grundlehren der mathematischen Wissenschaften 119, Springer, 1963.
+
+\bibitem{JS22} Jane Street, Traversing the Infinite Sidewalk, 2022,
+\url{https://www.janestreet.com/numberphile2022}; the puzzle of the
+sponsor in the Numberphile video \emph{The Inventory Sequence},
+\url{https://www.numberphile.com/videos/the-inventory-sequence}.
+
+\bibitem{La11} J.~C.~Lagarias, The $3x+1$ problem: an annotated
+bibliography (1963--1999), arXiv:math/0309224; II (2000--2009),
+arXiv:math/0608208.
+
+\bibitem{Ma68} K.~Mahler, An unsolved problem on the powers of $3/2$,
+\emph{J. Austral. Math. Soc.} 8 (1968), 313--321.
+
+\bibitem{OEIS} OEIS Foundation, \emph{The On-Line Encyclopedia of
+Integer Sequences}, \url{https://oeis.org}: sequences A061419, A358838,
+A360593--A360595, A360744--A360746.
+
+\bibitem{OW91} A.~M.~Odlyzko and H.~S.~Wilf, Functional iteration and
+the Josephus problem, \emph{Glasgow Math. J.} 33 (1991), 235--240.
+
+\bibitem{R26} F.~Ruget, The reluctant walk on Jane's rosary visits every
+positive integer, preprint, 2026.
+
+\bibitem{St26} R.~Stephan, Transcendence criteria for the minimal word of
+the rational base $3/2$, arXiv:2609.19007, 2026.
+
+\bibitem{web} F.~Ruget, Jane's infinite rosary, web article, 2022--2026,
+with the Lean sources and the programs of the present paper,
+\repo.
+
+\end{thebibliography}
+\end{document}

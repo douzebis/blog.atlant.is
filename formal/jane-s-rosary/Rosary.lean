@@ -5,6 +5,7 @@
 import Rosary.Basic
 import Rosary.Fact1
 import Rosary.Lemma1
+import Rosary.Lemma4
 import Rosary.Parity
 import Rosary.Height
 import Rosary.Lemma2
