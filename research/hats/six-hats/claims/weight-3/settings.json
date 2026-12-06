@@ -1,0 +1,35 @@
+{
+  "time_cap": 14400,
+  "solver_commands_before_read": [
+    "set exact enable TRUE",
+    "set conflict enable FALSE"
+  ],
+  "split": {
+    "candidates": [
+      7,
+      56,
+      11,
+      14,
+      13,
+      19,
+      21,
+      22,
+      25,
+      26,
+      28,
+      35,
+      37,
+      38,
+      41,
+      42,
+      44,
+      49,
+      50,
+      52
+    ],
+    "min_depth": 5
+  },
+  "snapshot": {
+    "interval": 3600
+  }
+}

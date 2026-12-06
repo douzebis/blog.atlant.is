@@ -84,3 +84,16 @@ SPDX-License-Identifier = "MIT"
 path = "research/**/results/**"
 SPDX-FileCopyrightText = "Frederic Ruget <fred@atlant.is> (GitHub: @douzebis)"
 SPDX-License-Identifier = "MIT"
+
+# Records of the six-hat proof: ledgers, digests, outputs of the checks,
+# solver logs of earlier runs.  They are outputs of programs, kept byte
+# for byte.
+[[annotations]]
+path = [
+  "research/hats/six-hats/claims/**",
+  "research/hats/six-hats/history/unsplit-run.log",
+  "research/hats/six-hats/history/weight-3-first-proof/**",
+  "research/hats/six-hats/history/pilot/nest-7p3_11p3_13p3_14p1/**",
+]
+SPDX-FileCopyrightText = "Frederic Ruget <fred@atlant.is> (GitHub: @douzebis)"
+SPDX-License-Identifier = "MIT"

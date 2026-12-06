@@ -1,0 +1,5 @@
+{
+  "writer": "hats_lp_asym",
+  "options": {"n": 6, "weights": [3]},
+  "objective_limit": "468.5"
+}

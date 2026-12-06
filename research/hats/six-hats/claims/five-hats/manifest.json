@@ -1,0 +1,5 @@
+{
+  "writer": "hats_lp",
+  "options": {"n": 5, "user_cuts": ["coset1"]},
+  "objective_limit": "358.5"
+}

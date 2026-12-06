@@ -1,0 +1,5 @@
+{
+  "time_cap": 10,
+  "snapshot": {"interval": 60},
+  "alerts": {"depth": 6, "open_growth_reports": 2}
+}

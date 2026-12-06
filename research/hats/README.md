@@ -31,6 +31,7 @@ point at black hats.
 | Generalized resets on blocks of 4 hats, every scheme | `reset-schemes/` | see its README | best win rate 7/20 |
 | Generalized resets on blocks of 5 hats: no scheme beats 7/20, by the number of skipped stacks | `reset_schemes_lp.py`, `reset_schemes_split.py` (the solver SCIP), `reset-search/` (a direct search) | see their headers | `docs/papers/hats/open-questions.md`, question 4, has the table and the times |
 | No better strategy near the Carter strategies on 6, 7, 8 hats | `local-search/` | see the header of `hats_local.c` | `open-questions.md`, question 1 |
+| Six hats, one strategy for both players: no strategy has 1,434 hits (the opposite color convention; SCIP 10 in exact arithmetic, about 4,770 processor-hours) | `six-hats/` | see its README | `COMPLETE` from the `verify` command on each of the four records, in seconds |
 | The trees and automata of the section on infinite stacks | `diagrams/` | see its README | |
 
 `check_article.py` has a table `quoted`, with one line per number of the

@@ -1,0 +1,5 @@
+hash chain: 80 entries, last digest df9377157a75195d714616e0fcfbafd71f897b4c69032adcfdb9aceed0a4d0ce
+manifest 986c44814bce2d4dd9336536fed9c48c2ae247d19bc7e45d15b38034d28235f0, objective limit 468.5
+solver logs: 50 checked, 0 problems
+cover: 50 closed cases needed, 0 cases open
+COMPLETE

@@ -21,8 +21,10 @@ the best win rate of two players with infinite stacks.
    `floor(7 * 4^n / 20)`, the score of the Carter strategy
    (`Hats.hits_carter`). Scores are integers over `4^n`, so if nothing
    beats 7/20, nothing beats the floor; and the Carter scores tend to
-   7/20. Confirmed for 1 to 5 hats (1, 5, 22, 89, 358); 1433 for six hats
-   is the next case.
+   7/20. Confirmed for 1 to 5 hats (1, 5, 22, 89, 358), and for six hats
+   (1433) when both players use the same strategy (2026-12-06,
+   `research/hats/six-hats/`; by computer, in exact arithmetic). Seven
+   hats (5734) is the next case.
 
    A search around the Carter strategies (2026-11-27,
    `research/hats/local-search/`; a program, not a proof) finds nothing
@@ -348,7 +350,9 @@ the best win rate of two players with infinite stacks.
 ## Ours, on method
 
 9. **Can five or six hats be certified?** The solver results are
-   floating-point. A bound of integer programming can be exported as an
+   floating-point, except the six-hat result of 2026-12-06
+   (`research/hats/six-hats/`), obtained with SCIP's exact mode, which is
+   trusted there, not checked. A bound of integer programming can be exported as an
    exact certificate (inequalities combined with rational weights) that
    Lean checks by arithmetic. For six hats this would make "1433 is
    optimal" a theorem with the standard axioms. The size of the
@@ -370,11 +374,15 @@ al. or the note of yangsong97, which have not all been read in full.
 
 Two players, results:
 
-1. **The best score on six hats** (is it 1,433?). Open, claimed by
-   nobody. Two routes: the direct search of `levine-hats` (estimated
-   there at 1,000 to 5,000 core-hours), or the exact value of the hint
-   game of dimension 5, `H_5 = 1401/3968`, which gives 1,433 by
-   Proposition 17. The note stops at `H_5 <= 17/48`, which gives 1,437.
+1. **The best score on six hats** (is it 1,433?). Settled on 2026-12-06
+   for one strategy shared by both players: no such strategy has 1,434
+   hits (`research/hats/six-hats/`: a direct search split into 15,684
+   cases, each closed by SCIP in floating point and again in exact
+   arithmetic, about 4,770 processor-hours). Still open for two different
+   strategies; the route there is the same search on the model with two
+   strategies, or the exact value of the hint game of dimension 5,
+   `H_5 = 1401/3968`, which gives 1,433 by Proposition 17. The note stops
+   at `H_5 <= 17/48`, which gives 1,437.
 2. **An independent check of `V <= 17/48`.** Claimed by the note, not
    reviewed. With our search: a list of the sortings of dimension 4
    above 170/16 (700 to 1,000 core-hours after the speed-up of

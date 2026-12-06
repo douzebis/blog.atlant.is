@@ -1,0 +1,5 @@
+hash chain: 18894 entries, last digest f5e2ea1a9bac5d0d4e72d02e931112dca83cf227490c1df0d9fd8f0bef3291ab
+manifest c4cd8f965a8ce5bf53a20e7487c71324f04d68f26a9b21325681f3da6aee0601, objective limit 1433.5
+solver logs: 18808 checked, 0 problems
+cover: 15684 closed cases needed, 0 cases open
+COMPLETE

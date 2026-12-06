@@ -1,0 +1,5 @@
+{
+  "time_cap": 900,
+  "split": {"min_depth": 4},
+  "snapshot": {"interval": 3600}
+}
